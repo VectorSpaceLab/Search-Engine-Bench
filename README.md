@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="assets/hero.png" alt="Search-Engine Bench — Benchmark coding agents on building and optimizing search engines">
+  <img src="assets/hero.png" alt="Search-Engine Bench — Benchmark coding agents on building search engines">
 </p>
 
 <h1 align="center">
   Search-Engine Bench
   <br>
-  <sub>🔍 Benchmark coding agents on building and optimizing search engines. 🤖</sub>
+  <sub>🔍 Benchmark coding agents on building search engines. 🤖</sub>
 </h1>
 
 <p align="center">
@@ -18,9 +18,6 @@
 <p align="center">
   <b>English</b> · <a href="README_zh.md">简体中文</a>
 </p>
-
-> *Note: Search-Engine Bench is an ongoing project; tasks, documentation, and results
-> are still evolving.*
 
 ## 📖 Overview
 

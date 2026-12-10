@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="assets/hero.png" alt="Search-Engine Bench——评测编码智能体构建和优化搜索引擎的能力">
+  <img src="assets/hero.png" alt="Search-Engine Bench——评测编码智能体构建搜索引擎的能力">
 </p>
 
 <h1 align="center">
   Search-Engine Bench
   <br>
-  <sub>🔍 评测编码智能体构建和优化搜索引擎的能力。 🤖</sub>
+  <sub>🔍 评测编码智能体构建搜索引擎的能力。 🤖</sub>
 </h1>
 
 <p align="center">
@@ -18,8 +18,6 @@
 <p align="center">
   <a href="README.md">English</a> · <b>简体中文</b>
 </p>
-
-> *Note: Search-Engine Bench 是一个持续演进的项目，任务、文档和评测结果仍在不断更新。*
 
 ## 📖 概述
 
