@@ -12,6 +12,7 @@
   <a href="https://search-engine-bench.github.io/"><img src="https://img.shields.io/badge/Homepage-Search--Engine_Bench-0E9B9B?style=for-the-badge&logo=githubpages&logoColor=white" alt="Search-Engine Bench homepage"></a>
   <a href="https://search-engine-bench.github.io/tasks.html"><img src="https://img.shields.io/badge/Task_Gallery-Browse-5865F2?style=for-the-badge" alt="Search-Engine Bench task gallery"></a>
   <a href="https://huggingface.co/datasets/search-engine-bench/Search-Engine-Bench"><img src="https://img.shields.io/badge/HuggingFace-Search--Engine_Bench-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black" alt="Search-Engine Bench dataset on Hugging Face"></a>
+  <a href="https://pypi.org/project/search-engine-bench-cli/"><img src="https://img.shields.io/badge/CLI-0.1.0-3776AB?style=for-the-badge&logo=pypi&logoColor=white" alt="Search-Engine Bench CLI 0.1.0 on PyPI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-lightgrey?style=for-the-badge&logo=apache&logoColor=white" alt="License: Apache 2.0"></a>
 </p>
 
@@ -121,6 +122,10 @@ exact filenames, sizes and SHA-256 hashes. Verify downloads, provenance and usag
 terms before merging; official re-upload is optional. When official publication
 is needed, publish under `tasks/<task-name>/` and pin the merged HF SHA first.
 Use `--task <task-name>` for downloads and local trials.
+
+## Acknowledgments
+
+We thank [Moonshot AI](https://moonshot.ai/), [SiliconFlow](https://siliconflow.com/), and [StepFun](https://www.stepfun.com/) for generously providing API credits to support our evaluations. We also thank Xueguang Ma and Yubo Wang for their valuable contributions to Search-Engine Bench.
 
 ## Citation
 

@@ -12,6 +12,7 @@
   <a href="https://search-engine-bench.github.io/"><img src="https://img.shields.io/badge/Homepage-Search--Engine_Bench-0E9B9B?style=for-the-badge&logo=githubpages&logoColor=white" alt="Search-Engine Bench 项目主页"></a>
   <a href="https://search-engine-bench.github.io/tasks.html"><img src="https://img.shields.io/badge/Task_Gallery-Browse-5865F2?style=for-the-badge" alt="Search-Engine Bench 任务展示"></a>
   <a href="https://huggingface.co/datasets/search-engine-bench/Search-Engine-Bench"><img src="https://img.shields.io/badge/HuggingFace-Search--Engine_Bench-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black" alt="Hugging Face 上的 Search-Engine Bench 数据集"></a>
+  <a href="https://pypi.org/project/search-engine-bench-cli/"><img src="https://img.shields.io/badge/CLI-0.1.0-3776AB?style=for-the-badge&logo=pypi&logoColor=white" alt="PyPI 上的 Search-Engine Bench CLI 0.1.0"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-lightgrey?style=for-the-badge&logo=apache&logoColor=white" alt="许可证：Apache 2.0"></a>
 </p>
 
@@ -109,6 +110,10 @@ PR 说明见[贡献入口](CONTRIBUTING.md)与[贡献指南](docs/contributing/t
 合并前验证下载、来源和使用条件，无须强制重新上传到官方仓库。需要官方发布时，
 将输入放在 `tasks/<task-name>/` 下，并先固定官方已合并的 HF SHA。
 使用 `--task <task-name>` 下载数据和进行本地试跑。
+
+## 致谢
+
+感谢 [Moonshot AI](https://moonshot.ai/)、[SiliconFlow](https://siliconflow.com/) 和 [StepFun](https://www.stepfun.com/) 慷慨提供 API 额度支持我们的评测工作。同时感谢 Xueguang Ma 和 Yubo Wang 对 Search-Engine Bench 的宝贵贡献。
 
 ## 引用
 
