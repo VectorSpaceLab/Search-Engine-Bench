@@ -44,7 +44,7 @@ All remote manifest entries use immutable revisions.
 
 | Repository | Type | Immutable revision | Files |
 | --- | --- | --- | ---: |
-| search-swe/Search-SWE | dataset | 36a2da8a33879eed413f5be3a41fdad04b1ea157 | 4 |
+| search-engine-bench/Search-Engine-Bench | dataset | 36a2da8a33879eed413f5be3a41fdad04b1ea157 | 4 |
 
 The manifest records exact task-relative paths and asset bytes. Source pins do
 not change the corpus, examples, labels or model weights. Original upstream

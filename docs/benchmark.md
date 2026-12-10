@@ -31,13 +31,13 @@ govern access to models, tools, and network services.
 The repository separates task code from downloadable data and model assets.
 
 ```text
-Search-SWE/
+Search-Engine Bench/
 ├── README.md
 ├── README_zh.md
 ├── LICENSE
 ├── pyproject.toml                # Package metadata, dependencies and CLI entrypoint
-├── src/search_swe/               # Interactive configuration and batch scheduler
-├── skills/run-searchswe-evaluation/ # Installable evaluation skill for coding agents
+├── src/seb_cli/               # Interactive configuration and batch scheduler
+├── skills/run-seb-evaluation/ # Installable evaluation skill for coding agents
 ├── assets/                       # Hero image used by the README
 ├── docker/                       # Reproducible CPU and GPU base-image contexts
 ├── tasks/
@@ -67,7 +67,7 @@ Search-SWE/
 ## Data and Models
 
 Task data is hosted in public upstream Hugging Face repositories or in
-[search-swe/Search-SWE](https://huggingface.co/datasets/search-swe/Search-SWE).
+[search-engine-bench/Search-Engine-Bench](https://huggingface.co/datasets/search-engine-bench/Search-Engine-Bench).
 Pretrained weights are downloaded from their original model repositories.
 
 Each task's `assets.json` records its fixed input files, sizes, SHA-256

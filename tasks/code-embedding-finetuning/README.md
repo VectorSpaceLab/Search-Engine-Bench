@@ -6,7 +6,7 @@
 | --- | --- |
 | Task | `code-embedding-finetuning` |
 | Version | 1.0.0 |
-| Authors | Search-SWE |
+| Authors | Search-Engine Bench |
 | Primary metric | held-out Accuracy@1 improvement |
 | Compute | 8 CPUs; 32 GiB RAM; 100 GiB storage; 1 GPU |
 | Agent / verifier time limits | 21600 s / 7500 s |
@@ -91,7 +91,7 @@ A trajectory audit gates the nonnegative quality gain. A failed audit or invalid
 
 ## Running the Task
 
-From the repository root, follow the [quick start](../../docs/evaluation/quickstart.md) to install Search-SWE and prepare Docker. Use the [evaluation guide](../../docs/evaluation/runtime.md) to configure the selected agent and task credential profile. The [asset guide](../../docs/evaluation/assets.md) covers downloads, checksums, and cache options.
+From the repository root, follow the [quick start](../../docs/evaluation/quickstart.md) to install Search-Engine Bench and prepare Docker. Use the [evaluation guide](../../docs/evaluation/runtime.md) to configure the selected agent and task credential profile. The [asset guide](../../docs/evaluation/assets.md) covers downloads, checksums, and cache options.
 
 Prepare an NVIDIA-capable Docker host and the GPU base image referenced by the Dockerfiles. Configure the integrity judge as well as the coding agent. The asset downloader restores both training data and the fixed backbone.
 
@@ -121,5 +121,5 @@ The shared launcher defaults to Codex, also supports Pi and Claude Code, and wri
 ## References
 
 - **Task source** — Experience
-- **Data source** — CoIR/APPS-derived code corpus and training examples. [Published source record](https://huggingface.co/datasets/search-swe/Search-SWE/blob/6713b1eb7474e0768e906a0151c76af92f0cfcdd/SOURCES.md)
+- **Data source** — CoIR/APPS-derived code corpus and training examples. [Published source record](https://huggingface.co/datasets/search-engine-bench/Search-Engine-Bench/blob/6713b1eb7474e0768e906a0151c76af92f0cfcdd/SOURCES.md)
 - **Model source** — [BAAI/bge-base-en-v1.5 at revision a5beb1e](https://huggingface.co/BAAI/bge-base-en-v1.5/tree/a5beb1e3e68b9ab74eb54cfd186867f64f240e1a). The bundled model README adapts the upstream `README.md` at that revision and retains its metadata, attribution, license information, and citations. The bundled copy is restored using the size and SHA-256 in [assets.json](assets.json).

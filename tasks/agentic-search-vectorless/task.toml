@@ -6,7 +6,7 @@ artifacts = [
 ]
 
 [task]
-name = "search-swe/agentic-search-vectorless"
+name = "search-engine-bench/agentic-search-vectorless"
 version = "1.0.0"
 description = "Implement an agentic retrieval system without embeddings or BM25."
 authors = [{ name = "Jianlyu" }]

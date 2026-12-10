@@ -11,8 +11,8 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
-from search_swe import repository, wizard
-from search_swe.cli import main
+from seb_cli import repository, wizard
+from seb_cli.cli import main
 
 
 class RepositoryTests(unittest.TestCase):
@@ -23,7 +23,7 @@ class RepositoryTests(unittest.TestCase):
         self.home = self.root / "home"
         self.home.mkdir()
         self.enterContext(patch.dict(os.environ, {"HOME": str(self.home),
-            "XDG_CONFIG_HOME": str(self.root / "config"), "SEARCH_SWE_REPO": ""}))
+            "XDG_CONFIG_HOME": str(self.root / "config"), "SEB_REPO": ""}))
         self.enterContext(patch.object(repository, "__file__", str(self.root / "installed/search_swe/repository.py")))
         self.enterContext(patch("pathlib.Path.cwd", return_value=self.home))
         self.enterContext(redirect_stdout(io.StringIO()))
@@ -46,7 +46,7 @@ class RepositoryTests(unittest.TestCase):
         self.assertEqual(repository.find_repo(), saved)
         with patch("pathlib.Path.cwd", return_value=current / "tasks"):
             self.assertEqual(repository.find_repo(), current)
-            with patch.dict(os.environ, {"SEARCH_SWE_REPO": str(saved)}):
+            with patch.dict(os.environ, {"SEB_REPO": str(saved)}):
                 self.assertEqual(repository.find_repo(), saved)
                 self.assertEqual(repository.find_repo(explicit), explicit)
         self.assertEqual(json.loads(repository.preference_path().read_text()), {"repo": str(saved)})
@@ -55,15 +55,15 @@ class RepositoryTests(unittest.TestCase):
         repository.remember_repo(self.checkout(self.root / "saved"))
         with self.assertRaises(ValueError):
             repository.find_repo(self.root / "missing")
-        with patch.dict(os.environ, {"SEARCH_SWE_REPO": str(self.root / "missing")}):
+        with patch.dict(os.environ, {"SEB_REPO": str(self.root / "missing")}):
             with self.assertRaises(ValueError):
                 repository.find_repo()
 
     def test_existing_checkout_with_previous_layout_reports_version_before_setup(self):
-        existing = self.checkout(self.home / "Search-SWE")
+        existing = self.checkout(self.home / "Search-Engine-Bench")
         (existing / "scripts/evaluation/run_task.py").unlink()
         (existing / "scripts/run_task.py").write_text("# previous layout\n")
-        (existing / "pyproject.toml").write_text('[project]\nname="search-swe"\nversion="0.1.0"\n')
+        (existing / "pyproject.toml").write_text('[project]\nname="search-engine-bench-cli"\nversion="0.0.1"\n')
         (existing / ".env").write_text("KEEP=original\n")
         repository.remember_repo(existing)
         self.assertEqual(repository.find_repo(), existing)
@@ -73,13 +73,13 @@ class RepositoryTests(unittest.TestCase):
                 patch.object(wizard, "select_setting", side_effect=AssertionError("model prompt")), \
                 redirect_stderr(io.StringIO()) as error:
             self.assertEqual(main(["configure"]), 1)
-        self.assertIn("needs a 0.3.x checkout", error.getvalue())
+        self.assertIn("needs a 0.1.x checkout", error.getvalue())
         self.assertEqual((existing / ".env").read_text(), "KEEP=original\n")
 
     def test_incomplete_current_checkout_is_identified_but_cannot_configure(self):
         existing = self.checkout(self.root / "incomplete")
         (existing / "scripts/evaluation/run_task.py").unlink()
-        (existing / "pyproject.toml").write_text('[project]\nname="search-swe"\nversion="0.3.0"\n')
+        (existing / "pyproject.toml").write_text('[project]\nname="search-engine-bench-cli"\nversion="0.1.0"\n')
         self.assertEqual(repository.find_repo(existing), existing)
         with self.assertRaisesRegex(ValueError, "missing its evaluation launcher"):
             repository.check_compatibility(existing)
@@ -93,9 +93,9 @@ class RepositoryTests(unittest.TestCase):
 
     def test_malformed_checkout_metadata_reports_the_version_requirement(self):
         existing = self.checkout(self.root / "malformed")
-        for contents in ('project=[]', 'project="invalid"', '[project]\nname="search-swe"\n'):
+        for contents in ('project=[]', 'project="invalid"', '[project]\nname="search-engine-bench-cli"\n'):
             (existing / "pyproject.toml").write_text(contents)
-            with self.assertRaisesRegex(ValueError, "needs a 0.3.x checkout"):
+            with self.assertRaisesRegex(ValueError, "needs a 0.1.x checkout"):
                 repository.check_compatibility(existing)
 
     def test_missing_stale_and_invalid_preferences_allow_setup_again(self):
@@ -117,7 +117,7 @@ class RepositoryTests(unittest.TestCase):
         self.assertFalse((existing / ".env").exists())
 
     def test_default_existing_checkout_is_reused(self):
-        existing = self.checkout(self.home / "Search-SWE")
+        existing = self.checkout(self.home / "Search-Engine-Bench")
         with patch.object(wizard, "ask", return_value="default"), patch.object(wizard, "clone_repo") as clone:
             self.assertEqual(wizard.select_repository(), existing)
         clone.assert_not_called()
@@ -125,9 +125,9 @@ class RepositoryTests(unittest.TestCase):
     def test_default_clone_requires_acceptance_and_remembers_destination(self):
         with patch.object(wizard, "ask", side_effect=["default", True]), \
                 patch.object(wizard, "clone_repo", side_effect=self.checkout) as clone:
-            self.assertEqual(wizard.select_repository(), self.home / "Search-SWE")
-        clone.assert_called_once_with(self.home / "Search-SWE")
-        self.assertEqual(repository.saved_repo(), self.home / "Search-SWE")
+            self.assertEqual(wizard.select_repository(), self.home / "Search-Engine-Bench")
+        clone.assert_called_once_with(self.home / "Search-Engine-Bench")
+        self.assertEqual(repository.saved_repo(), self.home / "Search-Engine-Bench")
 
     def test_custom_clone_uses_expanded_destination(self):
         with patch.object(wizard, "ask", side_effect=["custom", "~/benchmarks/Search SWE", True]), \
@@ -142,10 +142,10 @@ class RepositoryTests(unittest.TestCase):
                 wizard.select_repository()
             clone.assert_not_called()
             self.assertFalse(repository.preference_path().exists())
-            self.assertFalse((self.home / "Search-SWE").exists())
+            self.assertFalse((self.home / "Search-Engine-Bench").exists())
 
     def test_nonempty_destination_is_preserved_and_user_can_choose_another(self):
-        default = self.home / "Search-SWE"
+        default = self.home / "Search-Engine-Bench"
         default.mkdir()
         sentinel = default / "important.txt"
         sentinel.write_text("keep")
@@ -195,10 +195,10 @@ class RepositoryTests(unittest.TestCase):
 
     def test_cli_bootstraps_interactive_run_and_configure_only(self):
         for command in (["run"], ["configure"], []):
-            with patch("search_swe.cli.find_repo", side_effect=ValueError("missing")), \
+            with patch("seb_cli.cli.find_repo", side_effect=ValueError("missing")), \
                     patch("sys.stdin.isatty", return_value=True), patch("sys.stdout.isatty", return_value=True), \
                     patch.object(wizard, "select_repository", return_value=self.root) as choose, \
-                    patch("search_swe.cli.configure_run", return_value=0) as configure:
+                    patch("seb_cli.cli.configure_run", return_value=0) as configure:
                 self.assertEqual(main(command), 0)
             choose.assert_called_once_with(offline=False)
             self.assertEqual(configure.call_args.args[1], self.root)
@@ -206,12 +206,12 @@ class RepositoryTests(unittest.TestCase):
     def test_cli_noninteractive_dry_run_and_explicit_path_never_bootstrap(self):
         for args in (["run", "--yes"], ["run", "--dry-run"], ["configure", "--yes"],
                      ["list"], ["doctor"], ["run", "--repo", "/missing"]):
-            with patch("search_swe.cli.find_repo", side_effect=ValueError("missing")), \
+            with patch("seb_cli.cli.find_repo", side_effect=ValueError("missing")), \
                     patch("sys.stdin.isatty", return_value=True), patch("sys.stdout.isatty", return_value=True), \
                     patch.object(wizard, "select_repository") as choose:
                 self.assertEqual(main(args), 1)
             choose.assert_not_called()
-        with patch("search_swe.cli.find_repo", side_effect=ValueError("missing")), \
+        with patch("seb_cli.cli.find_repo", side_effect=ValueError("missing")), \
                 patch("sys.stdin.isatty", return_value=False), patch.object(wizard, "select_repository") as choose:
             self.assertEqual(main(["run"]), 1)
         choose.assert_not_called()

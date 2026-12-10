@@ -3,7 +3,7 @@ schema_version = "1.4"
 artifacts = ["/app/submission", "/logs/agent/trajectory.json"]
 
 [task]
-name = "search-swe/training-error-tracing"
+name = "search-engine-bench/training-error-tracing"
 version = "1.0.0"
 description = "Improve a working training-record retriever beyond training-text routing and layer-streamed fixed-base fallback."
 authors = [{ name = "jianlyu" }]

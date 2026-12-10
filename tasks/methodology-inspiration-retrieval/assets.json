@@ -6,7 +6,7 @@
       "size_bytes": 4896582,
       "sha256": "74ba7050bd73e967b182d708f88f249b38b6bc9dbd55c209757e4fbf22b4de88",
       "source": {
-        "repo_id": "search-swe/Search-SWE",
+        "repo_id": "search-engine-bench/Search-Engine-Bench",
         "repo_type": "dataset",
         "revision": "2182510dda66f946a153a5b09515f82fb4da125e",
         "filename": "tasks/methodology-inspiration-retrieval/corpus.jsonl"
@@ -17,7 +17,7 @@
       "size_bytes": 47646619,
       "sha256": "568b572a8817e9c54fe877d0d94baff312d165d8f339e40d611e0228c53d894b",
       "source": {
-        "repo_id": "search-swe/Search-SWE",
+        "repo_id": "search-engine-bench/Search-Engine-Bench",
         "repo_type": "dataset",
         "revision": "2182510dda66f946a153a5b09515f82fb4da125e",
         "filename": "tasks/methodology-inspiration-retrieval/examples.jsonl"

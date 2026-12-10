@@ -1,7 +1,7 @@
 schema_version = "1.4"
 artifacts = ["/app", "/logs/agent/trajectory.json"]
 [task]
-name = "search-swe/document-page-search"
+name = "search-engine-bench/document-page-search"
 version = "1.0.0"
 description = "Build a multilingual page index over complete visual document collections."
 authors = [{ name = "Haoran Jin" }]

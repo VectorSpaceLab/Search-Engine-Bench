@@ -11,24 +11,24 @@ CPU, RAM, disk and optional GPU capacity to match the tasks; see
 In your Python environment:
 
 ```bash
-pip install search-swe
+pip install search-engine-bench-cli
 ```
 
-Pip installs Harbor alongside the CLI. Search-SWE 0.3.2 requires Harbor 0.22.0 or later.
-The CLI uses a separate Search-SWE checkout for tasks, data and results. On first
-interactive use, choose an existing checkout or clone to `~/Search-SWE` or a
+Pip installs Harbor alongside the CLI. Search-Engine Bench 0.1.0 requires Harbor 0.22.0 or later.
+The CLI uses a separate Search-Engine Bench checkout for tasks, data and results. On first
+interactive use, choose an existing checkout or clone to `~/Search-Engine-Bench` or a
 custom path. The CLI remembers it. CLI and checkout must use the same release
-series, currently 0.3.x.
+series, currently 0.1.x.
 
-Use `search-swe info` to check whether the installed CLI and Harbor match the checkout.
-Between batches, `search-swe update --check` previews upstream changes and
-`search-swe update` applies a compatible update. To upgrade an existing Python
+Use `seb-cli info` to check whether the installed CLI and Harbor match the checkout.
+Between batches, `seb-cli update --check` previews upstream changes and
+`seb-cli update` applies a compatible update. To upgrade an existing Python
 installation as well, run `pip install --upgrade search-swe harbor` in that environment.
 
 ## Run with the CLI
 
 ```bash
-search-swe run
+seb-cli run
 ```
 
 1. Choose the harness, provider, model and reasoning level. The default is
@@ -51,7 +51,7 @@ them before saving or running. Coding-agent and judge keys have separate access.
 
 The CLI saves approved settings in `.env`, downloads missing assets and launches
 the tasks. It reuses saved values and asks only for the new selection's missing
-credentials. Use `search-swe configure TASK --edit-credentials` to review keys or
+credentials. Use `seb-cli configure TASK --edit-credentials` to review keys or
 disable optional services. Keep key values in local configuration.
 
 ## Run with your agent
@@ -62,13 +62,13 @@ Run either installer in your coordinating agent's workspace. These examples use
 Codex; replace `codex` with a supported agent such as `claude-code`.
 
 ```bash
-npx skills add VectorSpaceLab/Search-SWE --skill run-searchswe-evaluation -a codex
+npx skills add VectorSpaceLab/Search-Engine-Bench --skill run-seb-evaluation -a codex
 ```
 
 Or use a GitHub CLI version that provides `gh skill install`:
 
 ```bash
-gh skill install VectorSpaceLab/Search-SWE skills/run-searchswe-evaluation --agent codex
+gh skill install VectorSpaceLab/Search-Engine-Bench skills/run-seb-evaluation --agent codex
 ```
 
 Reload skills or start a new agent session. The skill uses the installed CLI and
@@ -76,7 +76,7 @@ host environment; your coordinating agent can differ from the model evaluated.
 
 ### Describe the experiment
 
-> Use run-searchswe-evaluation with /path/to/Search-SWE. Evaluate agentic-search
+> Use run-seb-evaluation with /path/to/Search-Engine-Bench. Evaluate agentic-search
 > and agentic-search-vectorless with Codex, OpenRouter, openai/gpt-6-luna and max
 > reasoning. Use the existing .env and run at most two tasks concurrently.
 > Monitor progress and report scores, verifier health and result paths.
@@ -96,8 +96,8 @@ See the [installer docs](https://github.com/vercel-labs/skills) and
 For a local checkout:
 
 ```bash
-npx skills add /path/to/Search-SWE --skill run-searchswe-evaluation -a codex
-gh skill install /path/to/Search-SWE run-searchswe-evaluation --from-local --agent codex
+npx skills add /path/to/Search-Engine-Bench --skill run-seb-evaluation -a codex
+gh skill install /path/to/Search-Engine-Bench run-seb-evaluation --from-local --agent codex
 ```
 
 GitHub CLI selects the latest release, falling back to the default branch;
@@ -107,13 +107,13 @@ URL for a branch or tag. Match the skill to your CLI and checkout.
 ### Update the skill
 
 The skill records its matching CLI release in `SKILL.md` as `metadata.version`
-(currently `0.3.2`), with compatible CLI/checkout series `0.3.x`.
+(currently `0.1.0`), with compatible CLI/checkout series `0.1.x`.
 For a project installation, run these commands in your coordinating agent's
 workspace:
 
 ```bash
 npx skills check -p
-npx skills update run-searchswe-evaluation -p
+npx skills update run-seb-evaluation -p
 ```
 
 Use `-g` instead of `-p` for a global installation. GitHub skill updates follow
@@ -126,13 +126,13 @@ aligned. See the [Skills update commands](https://github.com/vercel-labs/skills/
 ## Run with saved settings
 
 ```bash
-search-swe run reasoning-query-rewriting --yes
-search-swe run agentic-search agentic-search-vectorless --concurrency 2 --yes
-search-swe run code-embedding-finetuning --gpu-devices 0 --yes
+seb-cli run reasoning-query-rewriting --yes
+seb-cli run agentic-search agentic-search-vectorless --concurrency 2 --yes
+seb-cli run code-embedding-finetuning --gpu-devices 0 --yes
 ```
 
-Use `search-swe configure` for setup only, `search-swe list` for tasks,
-`search-swe doctor` for host checks, and `--dry-run` to preview a run.
+Use `seb-cli configure` for setup only, `seb-cli list` for tasks,
+`seb-cli doctor` for host checks, and `--dry-run` to preview a run.
 See the [CLI reference](cli.md) for scripting and configuration precedence.
 
 ## Inspect results

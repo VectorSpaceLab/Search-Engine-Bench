@@ -6,7 +6,7 @@
       "size_bytes": 99620682,
       "sha256": "65f67191698fa4a60326e026f658905307d749c30e7fd6d01fe6d583dc9d460d",
       "source": {
-        "repo_id": "search-swe/Search-SWE",
+        "repo_id": "search-engine-bench/Search-Engine-Bench",
         "repo_type": "dataset",
         "revision": "2a2188f3a9426361da5f10c82a35148269574a92",
         "filename": "tasks/decision-model-training/data/examples.jsonl"

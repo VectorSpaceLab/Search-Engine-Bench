@@ -9,7 +9,7 @@ exact allowed hostnames. Normal evaluation needs no extra network configuration.
 ## Default: direct access
 
 Leave `EGRESS_CONFIG` and `EGRESS_IMAGE` empty. The launcher pulls
-`hanhainebula/search-swe-egress:1.0.0` when needed and checks compatibility before
+`hanhainebula/search-engine-bench-egress:1.0.0` when needed and checks compatibility before
 starting task containers. Docker's network settings control image downloads.
 
 Direct mode uses Docker DNS through the gateway. If a different resolver is
@@ -25,7 +25,7 @@ reachable through it. Create a JSON file outside task mounts/build contexts:
 {
   "version": 1,
   "mode": "proxy",
-  "image": "hanhainebula/search-swe-egress:1.0.0",
+  "image": "hanhainebula/search-engine-bench-egress:1.0.0",
   "upstream": {"url": "http://192.0.2.10:8080"},
   "dns": {"doh_url": "https://resolver.example/dns-query"}
 }

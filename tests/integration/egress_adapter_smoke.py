@@ -22,7 +22,7 @@ from harbor.models.task.config import EnvironmentConfig as TaskEnvironment, Netw
 from harbor.models.task.verifier_mode import resolve_effective_verifier_env_config, resolve_task_verifier_mode
 from harbor.models.trial.config import AgentConfig, EnvironmentConfig
 from harbor.models.trial.paths import TrialPaths
-from search_swe.harbor_compat import HARBOR_VERSION, resolve_trial_network_plan
+from seb_cli.harbor_compat import HARBOR_VERSION, resolve_trial_network_plan
 from harbor.trial.trial import Trial
 from tests.integration.egress_credentials import CredentialProbe
 

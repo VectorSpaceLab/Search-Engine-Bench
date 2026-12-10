@@ -5,7 +5,7 @@ artifacts = [
 ]
 
 [task]
-name = "search-swe/code-reranker-finetuning"
+name = "search-engine-bench/code-reranker-finetuning"
 version = "1.0.0"
 authors = [{ name = "Jianlyu" }]
 description = "Fine-tune a fixed BGE reranker against frozen BM25 and local BGE candidates fused by RRF."

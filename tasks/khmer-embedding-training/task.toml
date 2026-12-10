@@ -1,7 +1,7 @@
 schema_version = "1.4"
 artifacts = ["/app", "/logs/agent/trajectory.json"]
 [task]
-name = "search-swe/khmer-embedding-training"
+name = "search-engine-bench/khmer-embedding-training"
 version = "1.0.0"
 description = "Train a Khmer-to-English embedding model and build a reusable document retrieval system."
 authors = [{ name = "Haoran Jin" }]

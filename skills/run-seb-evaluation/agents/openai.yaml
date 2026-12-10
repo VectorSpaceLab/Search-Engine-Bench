@@ -1,0 +1,4 @@
+interface:
+  display_name: "Run Search-Engine Bench Evaluations"
+  short_description: "Configure and run Search-Engine Bench benchmark experiments"
+  default_prompt: "Use $run-seb-evaluation to configure and run my chosen model settings and tasks, then report scores, verifier health and result paths."

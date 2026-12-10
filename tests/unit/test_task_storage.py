@@ -73,7 +73,7 @@ class StorageTests(unittest.TestCase):
             self.skipTest("CLI fixture needs host root and two CPUs; sudo path is tested separately")
         scripts = Path(__file__).resolve().parents[2] / "scripts"
         shutil.copytree(scripts, self.root / "scripts", ignore=shutil.ignore_patterns("tests", "__pycache__"))
-        shutil.copytree(scripts.parent / "src/search_swe", self.root / "src/search_swe",
+        shutil.copytree(scripts.parent / "src/seb_cli", self.root / "src/seb_cli",
                         ignore=shutil.ignore_patterns("__pycache__"))
         (self.task / "task.toml").write_text(
             '[environment]\ncpus=2\ngpus=0\nnetwork_mode="public"\n'

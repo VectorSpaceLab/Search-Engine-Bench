@@ -6,7 +6,7 @@
       "size_bytes": 119541403,
       "sha256": "a576b514e07d13bc15b973f1448e2854e150152403ab22827963a045bd03d4b2",
       "source": {
-        "repo_id": "search-swe/Search-SWE",
+        "repo_id": "search-engine-bench/Search-Engine-Bench",
         "repo_type": "dataset",
         "revision": "6713b1eb7474e0768e906a0151c76af92f0cfcdd",
         "filename": "tasks/long-document-reranking/corpus.jsonl"
@@ -17,7 +17,7 @@
       "size_bytes": 8391,
       "sha256": "80fe33326e2bb9e77b011e926458bc5c108e22d6c62d9ad7160da4924c7a073a",
       "source": {
-        "repo_id": "search-swe/Search-SWE",
+        "repo_id": "search-engine-bench/Search-Engine-Bench",
         "repo_type": "dataset",
         "revision": "6713b1eb7474e0768e906a0151c76af92f0cfcdd",
         "filename": "tasks/long-document-reranking/validation/ground_truth.jsonl"
@@ -28,7 +28,7 @@
       "size_bytes": 1017926,
       "sha256": "d106569348310c4eaf3857cbfb9102da22054376a4c656daafe69483d18682c4",
       "source": {
-        "repo_id": "search-swe/Search-SWE",
+        "repo_id": "search-engine-bench/Search-Engine-Bench",
         "repo_type": "dataset",
         "revision": "6713b1eb7474e0768e906a0151c76af92f0cfcdd",
         "filename": "tasks/long-document-reranking/validation/queries.jsonl"

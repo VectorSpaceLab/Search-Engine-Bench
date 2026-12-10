@@ -149,7 +149,7 @@
       "size_bytes": 2230174,
       "sha256": "a5a0a679f6c98f99fe777f3f070918b6026d0308e0dca21892ea0a3b06b7d4af",
       "source": {
-        "repo_id": "search-swe/Search-SWE",
+        "repo_id": "search-engine-bench/Search-Engine-Bench",
         "repo_type": "dataset",
         "revision": "1758c2ec5bd9678a5284bbf1875c57999cc0eb81",
         "filename": "tasks/instruction-following-embedding/data/train.jsonl"
@@ -160,7 +160,7 @@
       "size_bytes": 891279,
       "sha256": "7c002c8929ac455635aceaca72188ccd2856b10dbc1b110f9c6cc1864e16592e",
       "source": {
-        "repo_id": "search-swe/Search-SWE",
+        "repo_id": "search-engine-bench/Search-Engine-Bench",
         "repo_type": "dataset",
         "revision": "1758c2ec5bd9678a5284bbf1875c57999cc0eb81",
         "filename": "tasks/instruction-following-embedding/data/validation/dev-groups.json"

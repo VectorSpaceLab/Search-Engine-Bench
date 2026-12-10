@@ -6,10 +6,10 @@ artifacts = [
 ]
 
 [task]
-name = "search-swe/sparse-retrieval-pruning"
+name = "search-engine-bench/sparse-retrieval-pruning"
 version = "1.0.0"
 description = "Optimize Python learned-sparse retrieval under quality gates and a continuous 4x-to-16x starter-relative speedup reward."
-authors = [{ name = "Search-SWE" }]
+authors = [{ name = "Search-Engine Bench" }]
 keywords = ["information-retrieval", "search", "ms-marco", "splade", "sparse-retrieval", "postings"]
 
 [metadata]

@@ -14,9 +14,9 @@ from unittest.mock import AsyncMock, patch
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
-from search_swe import pi_models, wizard
-from search_swe.cli import main, parser
-from search_swe.configuration import Setting
+from seb_cli import pi_models, wizard
+from seb_cli.cli import main, parser
+from seb_cli.configuration import Setting
 from scripts.evaluation.harbor_agents import PreinstalledPi
 from scripts.evaluation.harness_versions import PI_VERSION
 from harbor.agents.installed.pi import Pi
@@ -39,7 +39,7 @@ class PiProviderTests(unittest.TestCase):
                     self.assertTrue(pi_models.agent_host(full, {}, preview=True))
 
     def test_catalog_command_is_offline_and_needs_no_checkout(self):
-        with patch("search_swe.cli.find_repo", side_effect=AssertionError("repo read")), redirect_stdout(io.StringIO()) as output:
+        with patch("seb_cli.cli.find_repo", side_effect=AssertionError("repo read")), redirect_stdout(io.StringIO()) as output:
             self.assertEqual(main(["pi-models", "--provider", "google", "--json"]), 0)
         data = json.loads(output.getvalue())
         self.assertEqual(data["pi_version"], PI_VERSION)
@@ -128,12 +128,12 @@ class PiProviderTests(unittest.TestCase):
                     "endpoints": ["/api/v1/chat/completions"], "input_modalities": ["text", "image"],
                     "context_length": 65536, "max_output_tokens": 8192,
                     "cost": {"input": 1, "output": 2, "cacheRead": 0.1, "cacheWrite": 0}}
-        with patch("search_swe.model_catalog.load_models", return_value=({metadata["id"]: metadata}, "cache")) as catalog:
+        with patch("seb_cli.model_catalog.load_models", return_value=({metadata["id"]: metadata}, "cache")) as catalog:
             config = pi_models.resolve_model_config("openrouter/vendor/new-model", offline=True)
         catalog.assert_called_once_with(offline=True, refresh=False)
         agent = PreinstalledPi(logs_dir=Path("/tmp"), model_name="openrouter/vendor/new-model", model_config=config,
                                extra_env={"OPENROUTER_API_KEY": "fixture-agent"})
-        with patch("search_swe.model_catalog.load_models", side_effect=AssertionError("runtime metadata request")), \
+        with patch("seb_cli.model_catalog.load_models", side_effect=AssertionError("runtime metadata request")), \
                 patch.object(agent, "exec_as_agent", new_callable=AsyncMock), \
                 patch.object(agent, "_upload_config_text", new_callable=AsyncMock) as upload:
             asyncio.run(agent._prepare_model(object()))
@@ -147,12 +147,12 @@ class PiProviderTests(unittest.TestCase):
 
     def test_new_openrouter_model_needs_compatible_metadata_bundled_models_are_offline(self):
         for metadata in ({}, {"vendor/new-model": {"id": "vendor/new-model", "supported_parameters": []}}):
-            with patch("search_swe.model_catalog.load_models", return_value=(metadata, "cache")), \
+            with patch("seb_cli.model_catalog.load_models", return_value=(metadata, "cache")), \
                     self.assertRaisesRegex(ValueError, "compatible catalog metadata"):
                 pi_models.resolve_model_config("openrouter/vendor/new-model", offline=True)
         for model in ("deepseek/deepseek-flash", "openrouter/" + next(iter(pi_models.catalog()["providers"]["openrouter"]["models"]))):
             agent = PreinstalledPi(logs_dir=Path("/tmp"), model_name=model)
-            with patch("search_swe.model_catalog.load_models", side_effect=AssertionError("Unexpected catalog fetch")):
+            with patch("seb_cli.model_catalog.load_models", side_effect=AssertionError("Unexpected catalog fetch")):
                 self.assertIsNone(pi_models.resolve_model_config(model))
                 asyncio.run(agent._prepare_model(object()))
 
@@ -165,7 +165,7 @@ class PiProviderTests(unittest.TestCase):
 
     def test_preflight_metadata_reaches_native_launcher_and_adapter_unchanged(self):
         from harbor.cli.utils import parse_kwargs
-        from search_swe.runner import launch_command
+        from seb_cli.runner import launch_command
         from types import SimpleNamespace
         model = {"id": "vendor/new-model", "name": "New", "reasoning": True,
                  "contextWindow": 64000, "maxTokens": 8192, "input": ["text"]}

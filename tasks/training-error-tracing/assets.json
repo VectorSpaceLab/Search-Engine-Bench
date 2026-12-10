@@ -36,7 +36,7 @@
       "size_bytes": 4457259789,
       "sha256": "7a100a2a9979e7bbc6862812633796bcde3a993e1dd4c0c65e541779bc218d19",
       "source": {
-        "repo_id": "search-swe/Search-SWE",
+        "repo_id": "search-engine-bench/Search-Engine-Bench",
         "repo_type": "dataset",
         "revision": "3635ca4269c1a1122c2da50187d0db42f3f73006",
         "filename": "tasks/training-error-tracing/compact-v050/models/base/model.safetensors"
@@ -47,7 +47,7 @@
       "size_bytes": 365713156,
       "sha256": "f73117ff25229362d337dfcfe6cabbd7c2da693301730eee0dbb51adb95b3322",
       "source": {
-        "repo_id": "search-swe/Search-SWE",
+        "repo_id": "search-engine-bench/Search-Engine-Bench",
         "repo_type": "dataset",
         "revision": "3635ca4269c1a1122c2da50187d0db42f3f73006",
         "filename": "tasks/training-error-tracing/compact-v050/models/base/output-head.npz"
@@ -107,7 +107,7 @@
       "size_bytes": 3492254,
       "sha256": "b039d0f0643d85e84fe6c4011853cc872489db7a64814867a34f1a73826d9180",
       "source": {
-        "repo_id": "search-swe/Search-SWE",
+        "repo_id": "search-engine-bench/Search-Engine-Bench",
         "repo_type": "dataset",
         "revision": "3635ca4269c1a1122c2da50187d0db42f3f73006",
         "filename": "tasks/training-error-tracing/compact-v050/data/public/base-alternatives/base-token-alternatives.npz"
@@ -126,7 +126,7 @@
       "size_bytes": 1404028,
       "sha256": "08eb5ca4492d76552b1ded912fc3fa320399709800627f0f53a9cfa7bb1fc9d9",
       "source": {
-        "repo_id": "search-swe/Search-SWE",
+        "repo_id": "search-engine-bench/Search-Engine-Bench",
         "repo_type": "dataset",
         "revision": "3635ca4269c1a1122c2da50187d0db42f3f73006",
         "filename": "tasks/training-error-tracing/public/base-alternatives/row-ids.json"
@@ -137,7 +137,7 @@
       "size_bytes": 5874549,
       "sha256": "3a51dc0ed3f1450adf616869e299072da6426184624073474f7ea5bf8b71387f",
       "source": {
-        "repo_id": "search-swe/Search-SWE",
+        "repo_id": "search-engine-bench/Search-Engine-Bench",
         "repo_type": "dataset",
         "revision": "3635ca4269c1a1122c2da50187d0db42f3f73006",
         "filename": "tasks/training-error-tracing/compact-v050/data/public/base-nll/base-token-nll.npz"
@@ -156,7 +156,7 @@
       "size_bytes": 1404028,
       "sha256": "08eb5ca4492d76552b1ded912fc3fa320399709800627f0f53a9cfa7bb1fc9d9",
       "source": {
-        "repo_id": "search-swe/Search-SWE",
+        "repo_id": "search-engine-bench/Search-Engine-Bench",
         "repo_type": "dataset",
         "revision": "3635ca4269c1a1122c2da50187d0db42f3f73006",
         "filename": "tasks/training-error-tracing/public/base-nll/row-ids.json"
@@ -167,7 +167,7 @@
       "size_bytes": 24858,
       "sha256": "b4226035e9becca6e7fb5e42bdb2a8db2a73c9d041c8c6df8e5abfe28280c67b",
       "source": {
-        "repo_id": "search-swe/Search-SWE",
+        "repo_id": "search-engine-bench/Search-Engine-Bench",
         "repo_type": "dataset",
         "revision": "3635ca4269c1a1122c2da50187d0db42f3f73006",
         "filename": "tasks/training-error-tracing/public/dev-labels.json"
@@ -178,7 +178,7 @@
       "size_bytes": 27521,
       "sha256": "f199b125fc52eccae7ee20b087c9d0aca65d13bd845e357a8149eb1e044b9b05",
       "source": {
-        "repo_id": "search-swe/Search-SWE",
+        "repo_id": "search-engine-bench/Search-Engine-Bench",
         "repo_type": "dataset",
         "revision": "3635ca4269c1a1122c2da50187d0db42f3f73006",
         "filename": "tasks/training-error-tracing/public/dev-queries.jsonl"
@@ -189,7 +189,7 @@
       "size_bytes": 22265963,
       "sha256": "78eee041c434b068c63d2d38382707726491737f974c6e95b1887cb981530f2a",
       "source": {
-        "repo_id": "search-swe/Search-SWE",
+        "repo_id": "search-engine-bench/Search-Engine-Bench",
         "repo_type": "dataset",
         "revision": "3635ca4269c1a1122c2da50187d0db42f3f73006",
         "filename": "tasks/training-error-tracing/public/train.jsonl"

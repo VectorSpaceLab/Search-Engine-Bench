@@ -6,7 +6,7 @@
 | --- | --- |
 | Task | `agentic-search` |
 | Version | 1.0.0 |
-| Authors | Search-SWE |
+| Authors | Search-Engine Bench |
 | Primary metric | GoldRecall@5 |
 | Compute | 32 CPUs; 16 GiB RAM; 200 GiB storage; 0 GPUs |
 | Agent / verifier time limits | 7200 s / 20000 s |
@@ -94,7 +94,7 @@ Run task-local regression tests without API calls:
 python -m unittest discover -s tasks/agentic-search/tests -p 'test_*.py'
 ```
 
-From the repository root, follow the [quick start](../../docs/evaluation/quickstart.md) to install Search-SWE and prepare Docker. Use the [evaluation guide](../../docs/evaluation/runtime.md) to configure the selected agent and task credential profile. The [asset guide](../../docs/evaluation/assets.md) covers downloads, checksums, and cache options.
+From the repository root, follow the [quick start](../../docs/evaluation/quickstart.md) to install Search-Engine Bench and prepare Docker. Use the [evaluation guide](../../docs/evaluation/runtime.md) to configure the selected agent and task credential profile. The [asset guide](../../docs/evaluation/assets.md) covers downloads, checksums, and cache options.
 
 Configure `VERIFIER_OPENAI_BASE_URL=https://openrouter.ai/api/v1` and `VERIFIER_OPENAI_API_KEY` with an OpenRouter key in the ignored host `.env`. No answer-judge credentials are needed. Environment/agent and verifier allow `openrouter.ai` and `api.jina.ai`; judge keys are mapped only into the verifier. Optional submission APIs use shared `OPENROUTER_API_KEY` and `JINA_API_KEY`; the coding agent still needs its own launcher configuration.
 

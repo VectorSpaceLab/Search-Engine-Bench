@@ -22,9 +22,9 @@ from harbor.agents.installed.antigravity_cli import AntigravityCli
 from harbor.models.job.config import JobConfig
 from harbor.models.task.config import NetworkMode, NetworkPolicy
 from harbor.models.trial.config import AgentConfig
-from search_swe import harbor_native
-from search_swe.cli import main, parser
-from search_swe.configuration import Setting, resolve_setting, saved_setting
+from seb_cli import harbor_native
+from seb_cli.cli import main, parser
+from seb_cli.configuration import Setting, resolve_setting, saved_setting
 from scripts.evaluation import run_task
 from scripts.evaluation.native_agents import NativeAgent, agent_environment
 
@@ -64,12 +64,12 @@ class NativeAgents(unittest.TestCase):
         expected = {name.value for name in AgentFactory._AGENT_MAP}
         self.assertEqual(set(harbor_native.names()), expected)
         self.assertIn("antigravity-cli", expected)
-        with patch("search_swe.cli.find_repo", side_effect=ValueError("no checkout")), \
+        with patch("seb_cli.cli.find_repo", side_effect=ValueError("no checkout")), \
                 redirect_stdout(io.StringIO()) as output:
             self.assertEqual(main(["agents", "--json"]), 0)
         rows = json.loads(output.getvalue())
         self.assertEqual({item["name"] for item in rows}, expected)
-        self.assertEqual(next(item for item in rows if item["name"] == "pi")["atif_source"], "search-swe")
+        self.assertEqual(next(item for item in rows if item["name"] == "pi")["atif_source"], "search-engine-bench")
         self.assertFalse(next(item for item in rows if item["name"] == "aider")["native_atif"])
         for name in expected:
             with self.subTest(agent=name):
@@ -122,7 +122,7 @@ class NativeAgents(unittest.TestCase):
     def test_grok_byok_matches_the_actual_native_provider_contract(self):
         import tomllib
         from harbor.agents.installed.grok_build import GrokBuild
-        from search_swe.harbor_compat import HARBOR_VERSION
+        from seb_cli.harbor_compat import HARBOR_VERSION
         providers = getattr(GrokBuild, "_PROVIDERS", {
             "openrouter": {"base_url": "https://openrouter.ai/api/v1", "env_key": "OPENROUTER_API_KEY"},
             "openai": {"base_url": "https://api.openai.com/v1", "env_key": "OPENAI_API_KEY"},
@@ -296,7 +296,7 @@ class NativeAgents(unittest.TestCase):
             resolve_setting(Setting(), args)
 
     def test_native_atif_compatibility_is_checked_per_task_and_route(self):
-        task = {"task": {"name": "search-swe/audited-task"}, "artifacts": ["/logs/agent/trajectory.json"]}
+        task = {"task": {"name": "search-engine-bench/audited-task"}, "artifacts": ["/logs/agent/trajectory.json"]}
         for name in ("aider",):
             with self.subTest(agent=name), self.assertRaisesRegex(ValueError, "requires an ATIF"):
                 harbor_native.check_trajectory_support(name, True, task)
@@ -308,7 +308,7 @@ class NativeAgents(unittest.TestCase):
     def test_native_backend_checks_artifacts_and_honors_an_explicit_empty_model(self):
         task = self.root / "tasks/example-search"
         task.mkdir(parents=True)
-        config = ('schema_version="1.4"\n[task]\nname="search-swe/example-search"\nversion="1.0.0"\n'
+        config = ('schema_version="1.4"\n[task]\nname="search-engine-bench/example-search"\nversion="1.0.0"\n'
                   '[environment]\nnetwork_mode="no-network"\ncpus=1\nmemory_mb=1024\nstorage_mb=1024\n'
                   '[agent]\nnetwork_mode="no-network"\n[verifier]\nnetwork_mode="no-network"\n')
         toml = task / "task.toml"
@@ -366,7 +366,7 @@ class NativeAgents(unittest.TestCase):
                 self.assertEqual(agent.HARNESS_NAME, name)
 
     def test_preflight_auth_resolves_only_selected_agent_environment(self):
-        from search_swe.harbor_compat import HARBOR_VERSION
+        from seb_cli.harbor_compat import HARBOR_VERSION
         if HARBOR_VERSION.release[:2] < (0, 25):
             self.skipTest("Harbor credential preflight starts in 0.25")
         cases = [
@@ -403,7 +403,7 @@ class NativeAgents(unittest.TestCase):
                 self.assertIn("AGENT_OPENROUTER_API_KEY", incomplete["required"])
 
     def test_native_custom_endpoint_matches_runtime_on_modern_harbor(self):
-        from search_swe.harbor_compat import HARBOR_VERSION
+        from seb_cli.harbor_compat import HARBOR_VERSION
         if HARBOR_VERSION.release[:2] < (0, 25):
             self.skipTest("Harbor common connection options start in 0.25")
         url = "https://router.example/v1"
@@ -439,7 +439,7 @@ class NativeAgents(unittest.TestCase):
                 self.assertEqual(os.environ[name], value)
 
     def test_native_antigravity_gateway_and_adc_use_the_execution_hosts(self):
-        from search_swe.harbor_compat import HARBOR_VERSION
+        from seb_cli.harbor_compat import HARBOR_VERSION
         if HARBOR_VERSION.release[:2] < (0, 25):
             self.skipTest("Harbor's execution endpoint resolver starts in 0.25")
         model = "gemini/gemini-3-flash"
@@ -483,7 +483,7 @@ class NativeAgents(unittest.TestCase):
             harbor_native.plan("antigravity-cli", "", env)
         with self.assertRaisesRegex(ValueError, "Gemini 3 Flash"):
             harbor_native.plan("antigravity-cli", "gemini/gemini-2.5-pro", env, self.config({"env": {"AGY_ADC_AUTH": "true"}}))
-        from search_swe.harbor_compat import HARBOR_VERSION
+        from seb_cli.harbor_compat import HARBOR_VERSION
         if HARBOR_VERSION.release[:2] >= (0, 26):
             for url in ("http://gateway.example", "https://gateway.example:bad"):
                 with self.subTest(url=url), self.assertRaises(ValueError):
@@ -492,7 +492,7 @@ class NativeAgents(unittest.TestCase):
                     harbor_native.plan("antigravity-cli", "gemini/gemini-3-flash", env, path)
 
     def test_gateway_rejects_redirected_credentials_before_launch(self):
-        from search_swe.harbor_compat import HARBOR_VERSION
+        from seb_cli.harbor_compat import HARBOR_VERSION
         if HARBOR_VERSION.release[:2] < (0, 26):
             self.skipTest("Native Antigravity LLM gateway support starts in 0.26")
         gateway = "https://gateway.example/v1"
@@ -519,7 +519,7 @@ class NativeAgents(unittest.TestCase):
                     self.assertEqual(agent._resolve_api_key(), env["AGENT_KEY"])
 
     def test_antigravity_invalid_auth_flags_keep_referenced_values_private(self):
-        from search_swe.harbor_compat import HARBOR_VERSION
+        from seb_cli.harbor_compat import HARBOR_VERSION
         secret = "private-fixture-value"
         flags = {"AGY_ADC_AUTH": {"GEMINI_API_KEY": "${AGENT_SHARED}"}}
         if HARBOR_VERSION.release[:2] >= (0, 26):
@@ -555,7 +555,7 @@ class NativeAgents(unittest.TestCase):
         self.assertEqual(plan["hosts"], ["devin.example"])
 
     def test_antigravity_openai_wire_gateway_accepts_harbors_provider_key(self):
-        from search_swe.harbor_compat import HARBOR_VERSION
+        from seb_cli.harbor_compat import HARBOR_VERSION
         if HARBOR_VERSION.release[:2] < (0, 26):
             self.skipTest("Native Antigravity LLM gateway support starts in 0.26")
         model = "openai/gpt-4o"
@@ -643,14 +643,14 @@ class NativeAgents(unittest.TestCase):
             self.assertEqual(os.environ["VERIFIER_OPENAI_API_KEY"], "fixture-judge")
 
     def test_native_selection_on_an_older_checkout_reports_the_update(self):
-        (self.root / 'pyproject.toml').write_text('[project]\nname="search-swe"\nversion="0.3.0"\n')
+        (self.root / 'pyproject.toml').write_text('[project]\nname="search-engine-bench-cli"\nversion="0.1.0"\n')
         (self.root / 'scripts/evaluation').mkdir(parents=True)
         (self.root / 'scripts/evaluation/run_task.py').touch()
-        with patch('search_swe.cli.find_repo', return_value=self.root), \
+        with patch('seb_cli.cli.find_repo', return_value=self.root), \
                 redirect_stderr(io.StringIO()) as error:
             code = main(['configure', '--agent', 'antigravity-cli', '--dry-run'])
         self.assertEqual(code, 1)
-        self.assertIn('search-swe update', error.getvalue())
+        self.assertIn('seb-cli update', error.getvalue())
         self.assertFalse((self.root / '.env').exists())
 
     def test_explicit_empty_native_key_can_select_an_unauthenticated_endpoint(self):
@@ -660,7 +660,7 @@ class NativeAgents(unittest.TestCase):
         self.assertEqual(plan['hosts'], ['models.example'])
 
     def test_native_wizard_keeps_the_saved_effort_for_the_same_setting(self):
-        from search_swe import wizard
+        from seb_cli import wizard
         current = Setting('antigravity-cli', 'native', 'gemini/gemini-2.5-flash', 'high')
         args = parser().parse_args(['configure', '--agent', current.agent, '--provider', 'native', '--model', current.model])
         with patch.object(wizard, 'ask', return_value=''), redirect_stdout(io.StringIO()):
@@ -730,7 +730,7 @@ class NativeAgents(unittest.TestCase):
             job = JobConfig.model_validate_json(path.read_text())
             agent_config = job.agents[0]
             self.assertEqual(agent_config.model_name, "google/gemini-4-argon")
-            from search_swe.harbor_compat import HARBOR_VERSION
+            from seb_cli.harbor_compat import HARBOR_VERSION
             expected = {"AGENT_OPENROUTER_API_KEY": "${AGENT_OPENROUTER_API_KEY}"}
             if HARBOR_VERSION.release[:2] >= (0, 25):
                 expected["GEMINI_API_KEY"] = "search-swe-loopback"
@@ -764,7 +764,7 @@ class NativeAgents(unittest.TestCase):
         task = self.root / "tasks/example-search"
         task.mkdir(parents=True)
         (task / "task.toml").write_text(
-            'schema_version="1.4"\n[task]\nname="search-swe/example-search"\nversion="1.0.0"\n'
+            'schema_version="1.4"\n[task]\nname="search-engine-bench/example-search"\nversion="1.0.0"\n'
             '[environment]\nnetwork_mode="no-network"\ncpus=1\nmemory_mb=1024\nstorage_mb=1024\n'
             '[agent]\nnetwork_mode="no-network"\n[verifier]\nnetwork_mode="no-network"\n')
         for name in harbor_native.names():

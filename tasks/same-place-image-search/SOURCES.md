@@ -29,7 +29,7 @@ The original [Oxford](https://www.robots.ox.ac.uk/~vgg/data/oxbuildings/) and [P
 | Repository | Type | Immutable revision | Files |
 | --- | --- | --- | ---: |
 | openai/clip-vit-base-patch32 | model | 3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268 | 8 |
-| search-swe/Search-SWE | dataset | 1cc6fecdcf04f65bfe47fe6e2b7639a7b5766d47 | 11,323 |
+| search-engine-bench/Search-Engine-Bench | dataset | 1cc6fecdcf04f65bfe47fe6e2b7639a7b5766d47 | 11,323 |
 
 The manifest records exact task-relative paths and asset bytes. Source pins do
 not change the corpus, examples, labels or model weights. Original upstream

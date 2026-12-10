@@ -32,8 +32,8 @@ All remote manifest entries use immutable revisions.
 
 | Repository | Type | Immutable revision | Files |
 | --- | --- | --- | ---: |
-| search-swe/Search-SWE | dataset | d931a7d5645d84f54ee33258b63f7eaae528479f | 1 |
-| search-swe/Search-SWE | dataset | 102f2baf7980f81220d8c5519ff97b3edd369e21 | 3 |
+| search-engine-bench/Search-Engine-Bench | dataset | d931a7d5645d84f54ee33258b63f7eaae528479f | 1 |
+| search-engine-bench/Search-Engine-Bench | dataset | 102f2baf7980f81220d8c5519ff97b3edd369e21 | 3 |
 
 The three public validation files are hosted alongside the history and restored
 directly to `data/validation/` through [assets.json](assets.json). They preserve

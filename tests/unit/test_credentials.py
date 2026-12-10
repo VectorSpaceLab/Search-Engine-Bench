@@ -15,11 +15,11 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
-from search_swe import wizard
-from search_swe.cli import main
-from search_swe.configuration import Setting, read_env, save_env
-from search_swe.repository import discover
-from search_swe.submission_models import EXCLUDED_MODEL, PROFILES
+from seb_cli import wizard
+from seb_cli.cli import main
+from seb_cli.configuration import Setting, read_env, save_env
+from seb_cli.repository import discover
+from seb_cli.submission_models import EXCLUDED_MODEL, PROFILES
 
 
 class CredentialSetupTests(unittest.TestCase):
@@ -41,7 +41,7 @@ class CredentialSetupTests(unittest.TestCase):
             self.assertEqual(updates, {"AGENT_CUSTOM": "fixture"})
 
     def test_gateway_credential_uses_hidden_input_for_a_neutral_source_name(self):
-        from search_swe.harbor_compat import HARBOR_VERSION
+        from seb_cli.harbor_compat import HARBOR_VERSION
         if HARBOR_VERSION.release[:2] < (0, 26):
             self.skipTest("Native Antigravity LLM gateway support starts in Harbor 0.26")
         with tempfile.TemporaryDirectory() as directory:
@@ -56,7 +56,7 @@ class CredentialSetupTests(unittest.TestCase):
             password.assert_called_once()
 
     def test_optional_key_can_be_disabled_saved_and_skipped_by_probes(self):
-        from search_swe.submission_checks import verify_submission_keys
+        from seb_cli.submission_checks import verify_submission_keys
         env = {"OPENROUTER_API_KEY": "fixture-old-key"}
         updates = {}
         with patch.object(wizard, "ask", return_value="Disable / clear"), redirect_stdout(io.StringIO()):
@@ -67,7 +67,7 @@ class CredentialSetupTests(unittest.TestCase):
             save_env(path, {"OPENROUTER_API_KEY": "fixture-old-key", "UNRELATED": "keep"})
             save_env(path, updates)
             self.assertEqual(read_env(path), {"OPENROUTER_API_KEY": "", "UNRELATED": "keep"})
-        with patch("search_swe.submission_checks.load_models", side_effect=AssertionError("disabled key probed")):
+        with patch("seb_cli.submission_checks.load_models", side_effect=AssertionError("disabled key probed")):
             verify_submission_keys([self.catalog["code-context-retrieval"]], env)
 
     def test_required_keys_have_no_disable_action(self):
@@ -200,7 +200,7 @@ class CredentialSetupTests(unittest.TestCase):
             self.assertEqual(code, 1)
             message = error.getvalue()
             self.assertIn("ANSWER_JUDGE_MODEL_NAME, OPENROUTER_API_KEY", message)
-            self.assertIn("search-swe configure", message)
+            self.assertIn("seb-cli configure", message)
             self.assertIn(str(path), message)
             self.assertIn("icsi-meeting-memory", message)
             self.assertNotIn("JINA_API_KEY", message)

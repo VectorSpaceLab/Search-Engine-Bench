@@ -1,4 +1,4 @@
-FROM docker.io/hanhainebula/search-swe-base:gpu-cu13.0-py3.12-1.0.0
+FROM docker.io/hanhainebula/search-engine-bench-base:gpu-cu13.0-py3.12-1.0.0
 ENV LITELLM_LOCAL_MODEL_COST_MAP=true
 RUN /opt/conda/bin/python -m pip install --no-cache-dir \
     --index-url https://pypi.tuna.tsinghua.edu.cn/simple \

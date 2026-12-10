@@ -14,10 +14,10 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
 from prompt_toolkit.document import Document
-from search_swe.cli import parser
-from search_swe.configuration import Setting
-from search_swe.model_catalog import ModelCompleter, eligible, load_models, parse_models
-from search_swe.wizard import select_setting
+from seb_cli.cli import parser
+from seb_cli.configuration import Setting
+from seb_cli.model_catalog import ModelCompleter, eligible, load_models, parse_models
+from seb_cli.wizard import select_setting
 
 
 def fixture():
@@ -44,27 +44,27 @@ class ModelCatalogTests(unittest.TestCase):
     def test_live_catalog_then_cache_without_credentials(self):
         class Response(io.BytesIO):
             pass
-        with patch("search_swe.model_catalog.urlopen", return_value=Response(json.dumps(fixture()).encode())) as request:
+        with patch("seb_cli.model_catalog.urlopen", return_value=Response(json.dumps(fixture()).encode())) as request:
             models, source = load_models(cache=self.cache)
             self.assertEqual(source, "live")
             self.assertIn("vendor/solver-v2", models)
             self.assertNotIn("Authorization", request.call_args.args[0].headers)
-        with patch("search_swe.model_catalog.urlopen") as request:
+        with patch("seb_cli.model_catalog.urlopen") as request:
             self.assertEqual(load_models(cache=self.cache), (models, "cache"))
             request.assert_not_called()
 
     def test_refresh_failure_and_offline_use_stale_cache(self):
         self.cache.write_text(json.dumps({**fixture(), "fetched_at": 1}))
-        with patch("search_swe.model_catalog.urlopen", side_effect=URLError("fixture offline")) as request:
+        with patch("seb_cli.model_catalog.urlopen", side_effect=URLError("fixture offline")) as request:
             self.assertEqual(load_models(cache=self.cache, refresh=True)[1], "stale cache")
             request.assert_called_once()
-        with patch("search_swe.model_catalog.urlopen") as request:
+        with patch("seb_cli.model_catalog.urlopen") as request:
             self.assertEqual(load_models(cache=self.cache, offline=True, refresh=True)[1], "stale cache")
             request.assert_not_called()
 
     def test_corrupt_or_missing_catalog_keeps_manual_input_available(self):
         self.cache.write_text("not json")
-        with patch("search_swe.model_catalog.urlopen", side_effect=TimeoutError):
+        with patch("seb_cli.model_catalog.urlopen", side_effect=TimeoutError):
             self.assertEqual(load_models(cache=self.cache), ({}, "unavailable"))
         self.assertEqual(load_models(cache=self.root / "missing", offline=True), ({}, "unavailable"))
 
@@ -101,10 +101,10 @@ class ModelCatalogTests(unittest.TestCase):
             self.assertNotIn("cost", parse_models({"data": [{**row, "pricing": pricing}]})[row["id"]])
 
     def test_wizard_selects_harness_then_provider_then_search_then_effort(self):
-        with patch("search_swe.wizard.load_models", return_value=(parse_models(fixture()), "live")), \
-                patch("search_swe.wizard.ask", side_effect=["claude-code", "openrouter", "anthropic/claude-new", "default"]), \
-                patch("search_swe.wizard.questionary.select") as select, \
-                patch("search_swe.wizard.questionary.autocomplete") as autocomplete, redirect_stdout(io.StringIO()):
+        with patch("seb_cli.wizard.load_models", return_value=(parse_models(fixture()), "live")), \
+                patch("seb_cli.wizard.ask", side_effect=["claude-code", "openrouter", "anthropic/claude-new", "default"]), \
+                patch("seb_cli.wizard.questionary.select") as select, \
+                patch("seb_cli.wizard.questionary.autocomplete") as autocomplete, redirect_stdout(io.StringIO()):
             setting = select_setting(Setting(), parser().parse_args(["configure"]))
         self.assertEqual(setting, Setting("claude-code", "openrouter", "anthropic/claude-new", "default"))
         self.assertEqual([call.args[0] for call in select.call_args_list], ["Provider", "Reasoning / thinking level"])
@@ -116,14 +116,14 @@ class ModelCatalogTests(unittest.TestCase):
         self.assertIs(options["validate"]("anthropic/custom-model"), True)
 
     def test_model_without_reasoning_uses_default_and_pi_supports_openrouter(self):
-        with patch("search_swe.wizard.load_models", return_value=(parse_models(fixture()), "cache")), \
-                patch("search_swe.wizard.ask", side_effect=["codex", "openrouter", "vendor/plain"]), \
-                patch("search_swe.wizard.questionary.select") as select, \
-                patch("search_swe.wizard.questionary.autocomplete"), redirect_stdout(io.StringIO()):
+        with patch("seb_cli.wizard.load_models", return_value=(parse_models(fixture()), "cache")), \
+                patch("seb_cli.wizard.ask", side_effect=["codex", "openrouter", "vendor/plain"]), \
+                patch("seb_cli.wizard.questionary.select") as select, \
+                patch("seb_cli.wizard.questionary.autocomplete"), redirect_stdout(io.StringIO()):
             self.assertEqual(select_setting(Setting(), parser().parse_args(["configure"])).effort, "default")
         self.assertEqual(select.call_count, 1)
-        with patch("search_swe.wizard.load_models", return_value=(parse_models(fixture()), "cache")), \
-                patch("search_swe.wizard.ask", return_value="vendor/plain"), redirect_stdout(io.StringIO()):
+        with patch("seb_cli.wizard.load_models", return_value=(parse_models(fixture()), "cache")), \
+                patch("seb_cli.wizard.ask", return_value="vendor/plain"), redirect_stdout(io.StringIO()):
             setting = select_setting(Setting(), parser().parse_args(["configure", "--agent", "pi", "--provider", "openrouter"]))
             self.assertEqual(setting, Setting("pi", "openrouter", "vendor/plain", "default"))
 

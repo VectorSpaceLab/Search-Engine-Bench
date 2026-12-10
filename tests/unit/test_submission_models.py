@@ -15,10 +15,10 @@ from urllib.error import HTTPError, URLError
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
-from search_swe import cli, submission_checks as checks, wizard
-from search_swe.configuration import Setting
-from search_swe.repository import discover
-from search_swe.submission_models import EXCLUDED_MODEL, PROFILES, model_ids
+from seb_cli import cli, submission_checks as checks, wizard
+from seb_cli.configuration import Setting
+from seb_cli.repository import discover
+from seb_cli.submission_models import EXCLUDED_MODEL, PROFILES, model_ids
 
 
 def catalog():

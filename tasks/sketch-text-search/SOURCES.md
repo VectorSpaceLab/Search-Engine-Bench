@@ -34,7 +34,7 @@ The [pinned CIRThan repository notice](https://github.com/jinyuxu-whut/CIRThan/b
 | Repository | Type | Immutable revision | Files |
 | --- | --- | --- | ---: |
 | openai/clip-vit-base-patch32 | model | 3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268 | 8 |
-| search-swe/Search-SWE | dataset | 7762fe4b37bd2dcc6b2264cd0966c2065c6985ca | 4,165 |
+| search-engine-bench/Search-Engine-Bench | dataset | 7762fe4b37bd2dcc6b2264cd0966c2065c6985ca | 4,165 |
 
 The manifest records exact task-relative paths and asset bytes. Source pins do
 not change the corpus, examples, labels or model weights. Original upstream

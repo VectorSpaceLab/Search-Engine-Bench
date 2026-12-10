@@ -2,7 +2,7 @@
 
 [Documentation index](../README.md)
 
-`search-swe run` restores and verifies the selected tasks' inputs automatically.
+`seb-cli run` restores and verifies the selected tasks' inputs automatically.
 Use this guide for disk planning, standalone preparation, local copies and repair.
 Run standalone download commands from the checkout root after [installation](quickstart.md).
 
@@ -32,7 +32,7 @@ alternate output directories are for staging or inspection.
 ## Disk space and cache locations
 
 The CLI shows task destinations, cache location, estimated additional space
-and free capacity before downloading. Preview with `search-swe run TASK --dry-run`.
+and free capacity before downloading. Preview with `seb-cli run TASK --dry-run`.
 
 | Location | Contents / configuration |
 | --- | --- |
@@ -72,7 +72,7 @@ before read-only mounts are used.
 
 `assets.json` records exact filenames, immutable HF revisions, sizes and SHA-256
 hashes. Data can come from public upstream datasets or
-[search-swe/Search-SWE](https://huggingface.co/datasets/search-swe/Search-SWE);
+[search-engine-bench/Search-Engine-Bench](https://huggingface.co/datasets/search-engine-bench/Search-Engine-Bench);
 model weights retain their original repository pins. Bundled metadata uses a
 local source under `model-metadata/`.
 

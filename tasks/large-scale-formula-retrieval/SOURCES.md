@@ -1,6 +1,6 @@
 # Sources and transformation
 
-Research motivation: [MaRF, ACL Findings 2026](https://aclanthology.org/2026.findings-acl.1277/), Task 2, and [author implementation](https://github.com/MLPgroup/MaRF). This package does not reproduce MaRF's GPU training or copy its reported scores. Formula-only input and the CPU/time budgets are Search-SWE design choices.
+Research motivation: [MaRF, ACL Findings 2026](https://aclanthology.org/2026.findings-acl.1277/), Task 2, and [author implementation](https://github.com/MLPgroup/MaRF). This package does not reproduce MaRF's GPU training or copy its reported scores. Formula-only input and the CPU/time budgets are Search-Engine Bench design choices.
 
 The [official ARQMath backup](https://www.cs.rit.edu/~dprl/ARQMath-backup/) is linked by the [ARQMath organizers](https://www.cs.rit.edu/~dprl/ARQMath/). Raw inputs:
 

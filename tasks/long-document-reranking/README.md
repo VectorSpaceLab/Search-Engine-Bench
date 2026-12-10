@@ -6,7 +6,7 @@
 | --- | --- |
 | Task | `long-document-reranking` |
 | Version | 1.0.0 |
-| Authors | Search-SWE |
+| Authors | Search-Engine Bench |
 | Primary metric | Accuracy@5 |
 | Compute | 16 CPUs; 16 GiB RAM; 100 GiB storage; 0 GPUs |
 | Agent / verifier time limits | 7200 s / 13200 s |
@@ -86,7 +86,7 @@ A separate trajectory judge checks task compliance. Final reward equals Accuracy
 
 ## Running the Task
 
-From the repository root, follow the [quick start](../../docs/evaluation/quickstart.md) to install Search-SWE and prepare Docker. Use the [evaluation guide](../../docs/evaluation/runtime.md) to configure the selected agent and task credential profile. The [asset guide](../../docs/evaluation/assets.md) covers downloads, checksums, and cache options.
+From the repository root, follow the [quick start](../../docs/evaluation/quickstart.md) to install Search-Engine Bench and prepare Docker. Use the [evaluation guide](../../docs/evaluation/runtime.md) to configure the selected agent and task credential profile. The [asset guide](../../docs/evaluation/assets.md) covers downloads, checksums, and cache options.
 
 Download both data and model assets with the command below. Configure the verifier's integrity judge separately from the coding agent. The submission uses the local reranker and does not need external reranking-service credentials.
 

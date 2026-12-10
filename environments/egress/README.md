@@ -79,13 +79,13 @@ fixture and verifies both successful allowed requests and receiving-end denials:
 ```bash
 docker pull --platform linux/amd64 python:3.13-slim
 python tests/integration/egress_direct_transport.py \
-  --gateway-image hanhainebula/search-swe-egress:1.0.0 \
+  --gateway-image hanhainebula/search-engine-bench-egress:1.0.0 \
   --output jobs/egress-checks/direct-tls-01
 ```
 
 For changes to network enforcement, run the relevant Docker regressions below.
 Each command requires a fresh `--output jobs/egress-checks/NAME` directory and
-`--gateway-image hanhainebula/search-swe-egress:1.0.0` (or your matching build):
+`--gateway-image hanhainebula/search-engine-bench-egress:1.0.0` (or your matching build):
 
 | Script under `tests/integration/` | Coverage / additional arguments |
 | --- | --- |

@@ -22,7 +22,7 @@
       "size_bytes": 57464224,
       "sha256": "38516571052ac916c60db7dfd561f8aa27bc48a09d6c637c9efd407b1108bdfe",
       "source": {
-        "repo_id": "search-swe/Search-SWE",
+        "repo_id": "search-engine-bench/Search-Engine-Bench",
         "repo_type": "dataset",
         "revision": "ba49ab6cccbec42042e62e02b66eef30d73ca0c7",
         "filename": "tasks/evolving-personal-memory/data/corpus/records.jsonl"

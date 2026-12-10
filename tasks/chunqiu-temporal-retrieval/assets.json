@@ -6,7 +6,7 @@
       "size_bytes": 5831872,
       "sha256": "7748737cf724dcaec641e177e0813657f60b104cbd908bcc63f411aa2a944dc9",
       "source": {
-        "repo_id": "search-swe/Search-SWE",
+        "repo_id": "search-engine-bench/Search-Engine-Bench",
         "repo_type": "dataset",
         "revision": "2a2188f3a9426361da5f10c82a35148269574a92",
         "filename": "tasks/chunqiu-temporal-retrieval/data/corpus.jsonl"
@@ -17,7 +17,7 @@
       "size_bytes": 2155568,
       "sha256": "6c9cc76919e772afb4dd9f55edb951e769098be61f6e544c545466b8f47d3270",
       "source": {
-        "repo_id": "search-swe/Search-SWE",
+        "repo_id": "search-engine-bench/Search-Engine-Bench",
         "repo_type": "dataset",
         "revision": "2a2188f3a9426361da5f10c82a35148269574a92",
         "filename": "tasks/chunqiu-temporal-retrieval/data/dated_examples.jsonl"
@@ -28,7 +28,7 @@
       "size_bytes": 2546222,
       "sha256": "c7d49411b67241aa62cb4d50c52977961ea61f5b91e256e1698048fabf921a04",
       "source": {
-        "repo_id": "search-swe/Search-SWE",
+        "repo_id": "search-engine-bench/Search-Engine-Bench",
         "repo_type": "dataset",
         "revision": "2a2188f3a9426361da5f10c82a35148269574a92",
         "filename": "tasks/chunqiu-temporal-retrieval/data/examples.jsonl"

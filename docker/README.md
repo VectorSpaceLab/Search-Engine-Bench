@@ -1,13 +1,13 @@
-# Search-SWE base images
+# Search-Engine Bench base images
 
 This directory contains the reproducible build contexts for the shared
-Search-SWE CPU and GPU base images. The published images and their tags are
-available in the [Docker Hub repository](https://hub.docker.com/r/hanhainebula/search-swe-base).
+Search-Engine Bench CPU and GPU base images. The published images and their tags are
+available in the [Docker Hub repository](https://hub.docker.com/r/hanhainebula/search-engine-bench-base).
 
 | Build context | Published tag | Use case |
 | --- | --- | --- |
-| [`cpu/`](cpu/) | `hanhainebula/search-swe-base:cpu-py3.12-1.0.0` | CPU tasks |
-| [`gpu/`](gpu/) | `hanhainebula/search-swe-base:gpu-cu13.0-py3.12-1.0.0` | GPU tasks on an NVIDIA-capable host |
+| [`cpu/`](cpu/) | `hanhainebula/search-engine-bench-base:cpu-py3.12-1.0.0` | CPU tasks |
+| [`gpu/`](gpu/) | `hanhainebula/search-engine-bench-base:gpu-cu13.0-py3.12-1.0.0` | GPU tasks on an NVIDIA-capable host |
 
 Each context contains its `Dockerfile`, pinned `requirements.txt`, and an
 `environment.md` package/runtime summary. Both images target `linux/amd64`.
@@ -22,11 +22,11 @@ Build from the repository root:
 
 ```bash
 docker build --platform linux/amd64 \
-  -t search-swe-base:cpu-py3.12-1.0.0 \
+  -t search-engine-bench-base:cpu-py3.12-1.0.0 \
   docker/cpu
 
 docker build --platform linux/amd64 \
-  -t search-swe-base:gpu-cu13.0-py3.12-1.0.0 \
+  -t search-engine-bench-base:gpu-cu13.0-py3.12-1.0.0 \
   docker/gpu
 ```
 

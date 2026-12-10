@@ -2,7 +2,7 @@ schema_version = "1.4"
 artifacts = ["/logs/agent/collected-submission", "/logs/agent/submission-freeze-status.json", "/logs/agent/trajectory.json"]
 
 [task]
-name = "search-swe/multilingual-vector-postprocessing"
+name = "search-engine-bench/multilingual-vector-postprocessing"
 version = "1.0.0"
 description = "Improve multilingual retrieval by postprocessing frozen 1024-dimensional vectors with one GPU within six hours."
 authors = [{ name = "jianlyu" }]

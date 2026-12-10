@@ -36,7 +36,7 @@ class ReleasePackage(unittest.TestCase):
         for name in ("environment/docker-compose.yaml", "tests/docker-compose.yaml"):
             (self.task / name).write_text("services: {}\n")
         (self.task / "task.toml").write_text(
-            '[task]\nname = "search-swe/example-search"\nversion = "0.1"\n'
+            '[task]\nname = "search-engine-bench/example-search"\nversion = "0.1"\n'
             '[verifier.env]\nOPENAI_BASE_URL = "${OPENAI_BASE_URL:-}"\n'
             'OPENAI_API_KEY = "${OPENAI_API_KEY:-}"\n'
         )
@@ -45,7 +45,7 @@ class ReleasePackage(unittest.TestCase):
         self.entry = {
             "path": "data/corpus.jsonl", "size_bytes": len(self.content),
             "sha256": hashlib.sha256(self.content).hexdigest(),
-            "source": {"repo_id": "search-swe/Search-SWE", "repo_type": "dataset",
+            "source": {"repo_id": "search-engine-bench/Search-Engine-Bench", "repo_type": "dataset",
                        "revision": "a" * 40, "filename": "tasks/example-search/corpus.jsonl"},
         }
         self.write_manifest()
@@ -60,7 +60,7 @@ class ReleasePackage(unittest.TestCase):
         record["path"] = "tasks/example-search/corpus.jsonl"
         (self.hf / "manifest.json").write_text(json.dumps({"schema_version": 1, "files": [record]}))
         shutil.copytree(SCRIPTS, self.repo / "scripts", ignore=shutil.ignore_patterns("__pycache__", "tests"))
-        shutil.copytree(SCRIPTS.parent / "src/search_swe", self.repo / "src/search_swe",
+        shutil.copytree(SCRIPTS.parent / "src/seb_cli", self.repo / "src/seb_cli",
                         ignore=shutil.ignore_patterns("__pycache__"))
 
     def write_manifest(self):
@@ -315,11 +315,11 @@ class ReleasePackage(unittest.TestCase):
                       self.flag_values(argv, "--ae"))
 
     def test_launcher_bypasses_harbor_022_gpu_preflight_for_docker(self):
-        from search_swe.harbor_compat import legacy_gpu_override
+        from seb_cli.harbor_compat import legacy_gpu_override
         for gpus, expected in ((0, []), (1, ["0"] if legacy_gpu_override() else [])):
             with self.subTest(gpus=gpus):
                 (self.task / "task.toml").write_text(
-                    '[task]\nname = "search-swe/example-search"\nversion = "0.1"\n'
+                    '[task]\nname = "search-engine-bench/example-search"\nversion = "0.1"\n'
                     f'[environment]\ngpus = {gpus}\n'
                     '[verifier.env]\nOPENAI_BASE_URL = "${OPENAI_BASE_URL:-}"\n'
                     'OPENAI_API_KEY = "${OPENAI_API_KEY:-}"\n'
@@ -629,7 +629,7 @@ class ReleasePackage(unittest.TestCase):
         ]:
             with self.subTest(keys=keys, success=success):
                 (self.task / "task.toml").write_text(
-                    '[task]\nname = "search-swe/example-search"\nversion = "0.1"\n[verifier.env]\n'
+                    '[task]\nname = "search-engine-bench/example-search"\nversion = "0.1"\n[verifier.env]\n'
                     + ''.join(f'{key} = "${{{key}:-}}"\n' for key in keys)
                 )
                 (self.repo / ".env").write_text(values)

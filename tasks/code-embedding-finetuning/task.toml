@@ -6,10 +6,10 @@ artifacts = [
 ]
 
 [task]
-name = "search-swe/code-embedding-finetuning"
+name = "search-engine-bench/code-embedding-finetuning"
 version = "1.0.0"
 description = "Improve a fixed-backbone code-retrieval embedder on supplied training data."
-authors = [{ name = "Search-SWE" }]
+authors = [{ name = "Search-Engine Bench" }]
 keywords = ["information-retrieval", "code-retrieval", "embedding", "fine-tuning", "gpu"]
 
 [metadata]

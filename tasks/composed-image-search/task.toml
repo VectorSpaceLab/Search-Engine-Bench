@@ -1,7 +1,7 @@
 schema_version = "1.4"
 artifacts = ["/app", "/logs/agent/trajectory.json"]
 [task]
-name = "search-swe/composed-image-search"
+name = "search-engine-bench/composed-image-search"
 version = "1.0.0"
 description = "Build image search from a reference photo and a requested modification."
 authors = [{ name = "Haoran Jin" }]

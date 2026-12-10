@@ -1,4 +1,4 @@
-FROM docker.io/hanhainebula/search-swe-base:cpu-py3.12-1.0.0
+FROM docker.io/hanhainebula/search-engine-bench-base:cpu-py3.12-1.0.0
 
 COPY install-rust.sh /tmp/install-rust.sh
 RUN sh /tmp/install-rust.sh && rm /tmp/install-rust.sh

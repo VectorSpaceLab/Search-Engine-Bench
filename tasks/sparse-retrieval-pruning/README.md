@@ -6,7 +6,7 @@
 | --- | --- |
 | Task | `sparse-retrieval-pruning` |
 | Version | 1.0.0 |
-| Authors | Search-SWE |
+| Authors | Search-Engine Bench |
 | Primary metric | quality_gated_linear_starter_speedup |
 | Compute | 1 CPUs; 32 GiB RAM; 80 GiB storage; 0 GPUs |
 | Agent / verifier time limits | 7200 s / 16200 s |
@@ -108,7 +108,7 @@ The build remains single-pass for each system. Five alternating measurement roun
 
 ## Running the Task
 
-From the repository root, follow the [quick start](../../docs/evaluation/quickstart.md) to install Search-SWE and prepare Docker. Use the [evaluation guide](../../docs/evaluation/runtime.md) to configure the selected agent and task credential profile. The [asset guide](../../docs/evaluation/assets.md) covers downloads, checksums, and cache options.
+From the repository root, follow the [quick start](../../docs/evaluation/quickstart.md) to install Search-Engine Bench and prepare Docker. Use the [evaluation guide](../../docs/evaluation/runtime.md) to configure the selected agent and task credential profile. The [asset guide](../../docs/evaluation/assets.md) covers downloads, checksums, and cache options.
 
 Configure the verifier's integrity-judge credentials independently of the coding agent. The submission itself does not need task-resource API keys or a model download. The standard asset command restores the published corpus and validation files directly.
 

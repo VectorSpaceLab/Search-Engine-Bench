@@ -3,7 +3,7 @@
 [Documentation index](../README.md)
 
 A setting selects one **harness + provider route + model** for the whole batch.
-Use `search-swe info` to check whether the installed CLI and Harbor are compatible with your checkout.
+Use `seb-cli info` to check whether the installed CLI and Harbor are compatible with your checkout.
 The default is Codex + OpenRouter + `openai/gpt-6-luna` (`max` reasoning).
 
 | Harness | CLI provider | Model selection | Coding-agent credential |
@@ -19,7 +19,7 @@ The default is Codex + OpenRouter + `openai/gpt-6-luna` (`max` reasoning).
 
 ## Harness versions and installation
 
-Defaults live in [`src/search_swe/data/harnesses.toml`](../../src/search_swe/data/harnesses.toml).
+Defaults live in [`src/seb_cli/data/harnesses.toml`](../../src/seb_cli/data/harnesses.toml).
 The CLI uses the selected checkout's registry for the whole batch:
 
 | Harness | Default version |
@@ -31,7 +31,7 @@ The CLI uses the selected checkout's registry for the whole batch:
 | Antigravity CLI | `1.5.2` |
 
 Override a version with `--agent-version 0.164.0`, or save
-`SEARCH_SWE_AGENT_VERSION` in `.env`. Use `--agent-version default` to return to
+`SEB_AGENT_VERSION` in `.env`. Use `--agent-version default` to return to
 the checkout default. Use an exact version for an override. An explicit flag/saved version
 takes precedence over native JSON `kwargs.version`, followed by the registry.
 
@@ -45,8 +45,8 @@ explicit version requests must pass actual CLI verification. Agents without a
 CLI version command are controlled by Harbor's own version.
 
 Installed programs are cached on the host at
-`$XDG_CACHE_HOME/search-swe/harnesses` (default `~/.cache/search-swe/harnesses`),
-or `SEARCH_SWE_HARNESS_CACHE`. A custom directory must be owned by the invoking
+`$XDG_CACHE_HOME/search-engine-bench/harnesses` (default `~/.cache/search-engine-bench/harnesses`),
+or `SEB_HARNESS_CACHE`. A custom directory must be owned by the invoking
 user with mode `0700`. Entries are keyed by the exact task image, version and
 installer recipe, checked for integrity, and locked during concurrent installs.
 The cache contains installation files; credentials and run outputs stay in their
@@ -56,21 +56,21 @@ installation and model API calls may still need network.
 
 ## Harbor native agents
 
-CLI 0.3.0+ discovers agents from the installed Harbor registry, including
+CLI 0.1.0+ discovers agents from the installed Harbor registry, including
 Antigravity CLI/SDK, Gemini CLI, Cursor, Copilot, OpenCode, OpenHands, Aider,
 Terminus 2 and ACP. Inspect the current list and the native options for an agent:
 
 ```bash
-search-swe agents
-search-swe agents --agent antigravity-cli --json
+seb-cli agents
+seb-cli agents --agent antigravity-cli --json
 ```
 
 Choose any listed agent in the wizard, or select it explicitly:
 
 ```bash
-search-swe configure --agent antigravity-cli --provider native \
+seb-cli configure --agent antigravity-cli --provider native \
   --model gemini/gemini-2.5-flash
-search-swe run TASK --agent antigravity-cli --provider native \
+seb-cli run TASK --agent antigravity-cli --provider native \
   --model gemini/gemini-2.5-flash
 ```
 
@@ -94,7 +94,7 @@ explicitly for Vibe and use provider prefixes for Grok Build and Junie.
 ### Native configuration
 
 Pass `--agent-config .env.agent.json`, or save its path as
-`SEARCH_SWE_AGENT_CONFIG`. The CLI resolves relative paths from the selected
+`SEB_AGENT_CONFIG`. The CLI resolves relative paths from the selected
 checkout; absolute paths also work. The JSON supports these fields:
 
 ```json
@@ -148,8 +148,8 @@ Availability in `agents` describes Harbor's integrations. Actual use also depend
 on the native agent's model, credentials, installer and task requirements.
 Check the agent's setup instructions when it needs project files, a subscription
 or cloud credentials.
-The `atif` field reports trajectory support in Search-SWE; `atif_source` identifies
-Harbor or the Search-SWE converter. `native_atif` reports upstream Harbor support. Tasks with trajectory
+The `atif` field reports trajectory support in Search-Engine Bench; `atif_source` identifies
+Harbor or the Search-Engine Bench converter. `native_atif` reports upstream Harbor support. Tasks with trajectory
 audits require a real `/logs/agent/trajectory.json`; their original checks apply
 to every agent. The CLI checks the task's declared trajectory artifact before
 preparing assets and requires an ATIF-capable route for those evaluations.
@@ -166,11 +166,11 @@ Reported cost is an estimate when model pricing is available.
 
 ## Antigravity CLI through OpenRouter
 
-Use CLI 0.3.1 or later in the 0.3.x series with a checkout containing this
+Use CLI 0.1.0 or later in the 0.1.x series with a checkout containing this
 integration. Set `AGENT_OPENROUTER_API_KEY` in the checkout's private `.env`.
 
 ```bash
-search-swe run TASK --agent antigravity-cli --provider openrouter \
+seb-cli run TASK --agent antigravity-cli --provider openrouter \
   --model google/gemini-4-argon --reasoning-effort high
 ```
 
@@ -183,7 +183,7 @@ OpenRouter is the coding-model endpoint for this route.
 ## Claude Code and Codex subscriptions
 
 Both use `--provider native` with explicit credentials in `--agent-config`.
-Prepare the following files in your Search-SWE checkout; the CLI reads its `.env`.
+Prepare the following files in your Search-Engine Bench checkout; the CLI reads its `.env`.
 Choose a task and a model available to your subscription, using the harness's
 model ID. Add `--dry-run` to preview either command, or replace `run` with
 `configure` to save the setting before launching.
@@ -213,7 +213,7 @@ Create `.env.claude-subscription.json`:
 ```
 
 ```bash
-search-swe run TASK --agent claude-code --provider native \
+seb-cli run TASK --agent claude-code --provider native \
   --model CLAUDE_MODEL_ID --reasoning-effort default \
   --agent-config .env.claude-subscription.json --concurrency 1
 ```
@@ -255,7 +255,7 @@ Create `.env.codex-subscription.json`:
 ```
 
 ```bash
-search-swe run TASK --agent codex --provider native \
+seb-cli run TASK --agent codex --provider native \
   --model CODEX_MODEL_ID --reasoning-effort default \
   --agent-config .env.codex-subscription.json --concurrency 1
 ```
@@ -300,9 +300,9 @@ The bundled Pi 1.4.0 catalog contains **40 API-key providers and 1,592 chat
 models**. List providers and exact IDs offline, without installing Pi on the host:
 
 ```bash
-search-swe pi-models
-search-swe pi-models --provider google
-search-swe pi-models --provider xiaomi --json
+seb-cli pi-models
+seb-cli pi-models --provider google
+seb-cli pi-models --provider xiaomi --json
 ```
 
 Each model listing shows directly usable `--provider` and `--model` flags.
@@ -334,11 +334,11 @@ Only the coding-agent phase gains access to the selected endpoint.
 ## Examples
 
 ```bash
-search-swe run TASK --agent claude-code --provider openrouter \
+seb-cli run TASK --agent claude-code --provider openrouter \
   --model openai/gpt-6-luna --reasoning-effort default
-search-swe run TASK --agent pi --provider direct \
+seb-cli run TASK --agent pi --provider direct \
   --model google/gemini-2.5-flash --reasoning-effort default
-search-swe run TASK --agent pi --provider openrouter \
+seb-cli run TASK --agent pi --provider openrouter \
   --model deepseek/deepseek-v4.1-flash --reasoning-effort default
 ```
 

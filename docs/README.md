@@ -1,6 +1,6 @@
-# Search-SWE documentation
+# Search-Engine Bench documentation
 
-New to Search-SWE? Read the [benchmark design](benchmark.md) for the evaluation
+New to Search-Engine Bench? Read the [benchmark design](benchmark.md) for the evaluation
 model, then follow the [quick start](evaluation/quickstart.md) to run your first
 task with the CLI or your coding agent.
 
@@ -31,4 +31,4 @@ budget. Start with those files for task-specific setup or scoring questions.
 
 The [benchmark design](benchmark.md) also covers repository structure and data
 provenance. For task descriptions and published results, visit the
-[project website](https://search-swe.github.io/).
+[project website](https://search-engine-bench.github.io/).

@@ -6,7 +6,7 @@
 | --- | --- |
 | Task | `long-pdf-evidence` |
 | Version | 1.0.0 |
-| Authors | Search-SWE, Bingyu |
+| Authors | Search-Engine Bench, Bingyu |
 | Primary metric | SentenceEvidenceAccuracy |
 | Compute | 16 CPUs; 16 GiB RAM; 100 GiB storage; 0 GPUs |
 | Agent / verifier time limits | 7200 s / 14400 s |

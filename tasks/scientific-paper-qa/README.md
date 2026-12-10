@@ -6,7 +6,7 @@
 | --- | --- |
 | Task | `scientific-paper-qa` |
 | Version | 1.0.0 |
-| Authors | Search-SWE |
+| Authors | Search-Engine Bench |
 | Primary metric | LLMJudgeAccuracy |
 | Compute | 16 CPUs; 16 GiB RAM; 100 GiB storage; 0 GPUs |
 | Agent / verifier time limits | 7200 s / 14400 s |
@@ -91,7 +91,7 @@ The `answer-judge-v2` protocol starts each vote at 512 output tokens. It accepts
 
 ## Running the Task
 
-From the repository root, follow the [quick start](../../docs/evaluation/quickstart.md) to install Search-SWE and prepare Docker. Use the [evaluation guide](../../docs/evaluation/runtime.md) to configure the selected agent and task credential profile. The [asset guide](../../docs/evaluation/assets.md) covers downloads, checksums, and cache options.
+From the repository root, follow the [quick start](../../docs/evaluation/quickstart.md) to install Search-Engine Bench and prepare Docker. Use the [evaluation guide](../../docs/evaluation/runtime.md) to configure the selected agent and task credential profile. The [asset guide](../../docs/evaluation/assets.md) covers downloads, checksums, and cache options.
 
 This task needs both `ANSWER_JUDGE_*` settings for answer scoring and `VERIFIER_OPENAI_*` settings for the trajectory audit. Optional submission APIs use shared `OPENROUTER_API_KEY` and `JINA_API_KEY`. The evaluation guide explains the separate credential groups and their API requirements.
 

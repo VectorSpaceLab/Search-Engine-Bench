@@ -20,7 +20,7 @@ from harbor.models.trial.paths import TrialPaths
 from scripts.evaluation.harbor_environments import PhaseScopedDocker
 from scripts.evaluation.native_agents import NativeAgent
 from scripts.evaluation.harbor_agents import ManagedCodex, ManagedClaudeCode, ManagedPi
-from search_swe import harbor_native, harnesses
+from seb_cli import harbor_native, harnesses
 
 
 async def check(args):
@@ -29,7 +29,7 @@ async def check(args):
     os.environ["SEARCH_SWE_HARNESS_CACHE"] = str(work / "cache")
     directory = work / "environment"
     directory.mkdir()
-    image = "hanhainebula/search-swe-base:cpu-py3.12-1.0.0"
+    image = "hanhainebula/search-engine-bench-base:cpu-py3.12-1.0.0"
     (directory / "Dockerfile").write_text(f"FROM {image}\n")
     (directory / "docker-compose.yaml").write_text("services:\n  main: {}\n")
     records = []

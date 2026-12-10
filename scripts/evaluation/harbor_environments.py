@@ -16,7 +16,7 @@ from harbor.environments.capabilities import EnvironmentCapabilities
 from harbor.environments.docker.docker import DockerEnvironment, _sanitize_docker_compose_project_name
 from harbor.models.task.config import NetworkMode, TaskOS
 
-from src.search_swe.harbor_compat import legacy_gpu_override
+from src.seb_cli.harbor_compat import legacy_gpu_override
 from scripts.egress.compose import SERVICE, declared_services, is_separate_verifier_context, validate_final
 from scripts.egress.config import DEFAULT_IMAGE, direct_config, exact_hosts, load_config, require_supported_harbor
 from scripts.egress.ownership import ProjectLock, PrivateDirectory, owner_root

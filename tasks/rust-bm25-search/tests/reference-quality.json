@@ -22,6 +22,6 @@
     "warmup_sha256": "331e829922e2bd8ee1f01766fb7253c0d672ef79498011e91ad5e3e93f17a54a",
     "corpus_sha256": "634543cee77a992613bbf32d0aa4863659dffd064c405f062454400aa80aea3f"
   },
-  "base_image": "docker.io/hanhainebula/search-swe-base:cpu-py3.12-1.0.0",
+  "base_image": "docker.io/hanhainebula/search-engine-bench-base:cpu-py3.12-1.0.0",
   "base_image_digest": "sha256:1350a3043b3c49388b48dd5a0c2e3d91e9071f87359dbe63a2c26f055acb0cd2"
 }

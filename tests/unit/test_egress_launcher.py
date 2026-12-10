@@ -32,7 +32,7 @@ class EgressLauncherTests(unittest.TestCase):
             repo = self.root / "repo"
             shutil.copytree(ROOT / "scripts", repo / "scripts",
                             ignore=shutil.ignore_patterns("__pycache__", "tests"))
-            shutil.copytree(ROOT / "src/search_swe", repo / "src/search_swe",
+            shutil.copytree(ROOT / "src/seb_cli", repo / "src/seb_cli",
                             ignore=shutil.ignore_patterns("__pycache__"))
             task = "fixture-search"
             fixture = repo / "tasks" / task
@@ -51,7 +51,7 @@ class EgressLauncherTests(unittest.TestCase):
         response = self.launch()
         self.assertEqual(response.returncode, 0, response.stderr)
         self.assertIn("--env scripts.evaluation.harbor_environments:PhaseScopedDocker", response.stdout)
-        self.assertIn("egress_image=hanhainebula/search-swe-egress:1.0.0", response.stdout)
+        self.assertIn("egress_image=hanhainebula/search-engine-bench-egress:1.0.0", response.stdout)
         self.assertIn("Phase-scoped direct gateway", response.stdout)
 
     def test_direct_dns_and_image_override(self):

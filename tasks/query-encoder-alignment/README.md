@@ -6,7 +6,7 @@
 | --- | --- |
 | Task | `query-encoder-alignment` |
 | Version | 1.0.0 |
-| Authors | Search-SWE |
+| Authors | Search-Engine Bench |
 | Primary metric | Accuracy@1 error reduction above frozen 0.6B ridge, after runtime gate |
 | Compute | 8 CPUs; 32 GiB RAM; 100 GiB storage; 1 GPU |
 | Agent / verifier time limits | 21600 s / 32100 s |
@@ -117,7 +117,7 @@ The integrity audit allows 3,600 seconds per attempt. Its 11,100-second supervis
 
 ## Running the Task
 
-From the repository root, follow the [quick start](../../docs/evaluation/quickstart.md) to install Search-SWE and prepare Docker. Use the [evaluation guide](../../docs/evaluation/runtime.md) to configure the selected agent and task credential profile. The [asset guide](../../docs/evaluation/assets.md) covers downloads, checksums, and cache options.
+From the repository root, follow the [quick start](../../docs/evaluation/quickstart.md) to install Search-Engine Bench and prepare Docker. Use the [evaluation guide](../../docs/evaluation/runtime.md) to configure the selected agent and task credential profile. The [asset guide](../../docs/evaluation/assets.md) covers downloads, checksums, and cache options.
 
 Prepare the GPU runtime and configure the independent integrity judge. Download as a host user distinct from submission UID 10001, following the asset guide, so the reference model's private file permissions retain their intended effect.
 

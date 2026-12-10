@@ -176,7 +176,7 @@ class Downloads(unittest.TestCase):
         download.assert_not_called()
 
     def test_unpublished_data_restores_from_checked_local_staging_without_network(self):
-        self.entry["source"] = {"repo_id": "search-swe/Search-SWE", "repo_type": "dataset", "revision": None,
+        self.entry["source"] = {"repo_id": "search-engine-bench/Search-Engine-Bench", "repo_type": "dataset", "revision": None,
                                 "filename": "tasks/package/corpus.jsonl"}
         self.entry["path"] = "data/corpus.jsonl"
         self.args.local_data_dir = self.root / "hf-data"
@@ -195,7 +195,7 @@ class Downloads(unittest.TestCase):
         self.args.force = True
         self.args.local_data_dir = self.root / "hf-data"
         self.args.local_data_dir.mkdir()
-        self.entry["source"] = {"repo_id": "search-swe/Search-SWE", "repo_type": "dataset", "revision": None,
+        self.entry["source"] = {"repo_id": "search-engine-bench/Search-Engine-Bench", "repo_type": "dataset", "revision": None,
                                 "filename": "data.json"}
         source = self.args.local_data_dir / "data.json"
         source.write_bytes(b"invalid content")

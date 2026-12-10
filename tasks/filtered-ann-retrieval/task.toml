@@ -2,7 +2,7 @@ schema_version = "1.4"
 artifacts = ["/app", "/logs/agent/trajectory.json"]
 
 [task]
-name = "search-swe/filtered-ann-retrieval"
+name = "search-engine-bench/filtered-ann-retrieval"
 version = "1.0.0"
 description = "Build a persistent Faiss filtered ANN backend from scratch; score each of 30 hidden exact filtered Top-10 queries independently within 15 ms, then average."
 authors = [{ name = "bingyu" }]

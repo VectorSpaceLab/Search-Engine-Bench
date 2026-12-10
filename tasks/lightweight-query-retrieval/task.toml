@@ -6,7 +6,7 @@ artifacts = [
 ]
 
 [task]
-name = "search-swe/lightweight-query-retrieval"
+name = "search-engine-bench/lightweight-query-retrieval"
 version = "1.0.0"
 description = "Reduce complete query processing time while maintaining a required retrieval quality across three document collections."
 authors = [{ name = "Bingyu" }]

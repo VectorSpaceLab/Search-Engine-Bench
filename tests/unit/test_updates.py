@@ -14,8 +14,8 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
-from search_swe import __version__, repository, updates
-from search_swe.cli import main
+from seb_cli import __version__, repository, updates
+from seb_cli.cli import main
 
 
 class UpdateTests(unittest.TestCase):
@@ -30,7 +30,7 @@ class UpdateTests(unittest.TestCase):
         self.source = self.root / "upstream"
         self.source.mkdir()
         self.git(self.source, "init", "-q", "-b", "main")
-        (self.source / "pyproject.toml").write_text('[project]\nname="search-swe"\nversion="0.3.0"\n')
+        (self.source / "pyproject.toml").write_text('[project]\nname="search-engine-bench-cli"\nversion="0.1.0"\n')
         (self.source / "scripts/evaluation").mkdir(parents=True)
         (self.source / "scripts/evaluation/run_task.py").write_text("# fixture\n")
         (self.source / ".gitignore").write_text(".env\ntasks/*/data/\njobs/\n")
@@ -56,8 +56,8 @@ class UpdateTests(unittest.TestCase):
         (path / "task.toml").write_text('[environment]\ncpus=1\nmemory_mb=1024\n')
         (path / "assets.json").write_text('{"files": []}')
 
-    def advance(self, version="0.3.1"):
-        (self.source / "pyproject.toml").write_text(f'[project]\nname="search-swe"\nversion="{version}"\n')
+    def advance(self, version="0.1.1"):
+        (self.source / "pyproject.toml").write_text(f'[project]\nname="search-engine-bench-cli"\nversion="{version}"\n')
         self.task(self.source, "second-search")
         self.commit(self.source)
         return self.git(self.source, "rev-parse", "HEAD")
@@ -118,7 +118,7 @@ class UpdateTests(unittest.TestCase):
                 result = updates.update(self.checkout, check=check)
             self.assertEqual(result["target"], expected)
             self.assertEqual(result["tasks_added"], ["second-search"])
-            self.assertEqual(self.git(self.checkout, "for-each-ref", "--format=%(refname)", "refs/search-swe/"), "")
+            self.assertEqual(self.git(self.checkout, "for-each-ref", "--format=%(refname)", "refs/search-engine-bench/"), "")
         self.assertEqual(self.git(self.checkout, "rev-parse", "HEAD"), expected)
         self.assertFalse((self.checkout / "tasks/feature-search").exists())
 
@@ -159,8 +159,8 @@ class UpdateTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "incompatible with CLI"):
             updates.update(self.checkout)
         self.assertEqual(self.git(self.checkout, "rev-parse", "HEAD"), head)
-        self.assertEqual(repository.checkout_version(self.checkout), "0.3.0")
-        self.assertEqual(self.git(self.checkout, "for-each-ref", "--format=%(refname)", "refs/search-swe/"), "")
+        self.assertEqual(repository.checkout_version(self.checkout), "0.1.0")
+        self.assertEqual(self.git(self.checkout, "for-each-ref", "--format=%(refname)", "refs/search-engine-bench/"), "")
 
     def test_configured_upstream_and_removed_tasks_are_respected(self):
         self.git(self.source, "checkout", "-qb", "release")
@@ -199,7 +199,7 @@ class UpdateTests(unittest.TestCase):
 
     def test_update_can_repair_an_older_checkout_series(self):
         project = self.source / "pyproject.toml"
-        project.write_text('[project]\nname="search-swe"\nversion="0.1.0"\n')
+        project.write_text('[project]\nname="search-engine-bench-cli"\nversion="0.0.1"\n')
         self.commit(self.source)
         older = self.root / "older"
         subprocess.run(["git", "clone", "--quiet", self.source.as_uri(), str(older)], check=True, capture_output=True)
@@ -240,7 +240,7 @@ class UpdateTests(unittest.TestCase):
         archive = self.root / "archive"
         shutil.copytree(self.checkout, archive, ignore=shutil.ignore_patterns(".git"))
         with patch.object(updates.shutil, "which", return_value=None), \
-                patch("search_swe.cli.runner.doctor", side_effect=AssertionError("Docker queried")), \
+                patch("seb_cli.cli.runner.doctor", side_effect=AssertionError("Docker queried")), \
                 redirect_stdout(io.StringIO()) as output:
             self.assertEqual(main(["--repo", str(archive), "info", "--json"]), 0)
         result = json.loads(output.getvalue())

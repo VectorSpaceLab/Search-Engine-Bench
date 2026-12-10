@@ -60,7 +60,7 @@ Timing includes request transmission and response JSON decoding. Service startup
 
 ### Runtime and migration
 
-8 CPUs, 16 GiB RAM, 64 GiB storage, no GPU; implementation time 120 minutes. Both images use `search-swe-base:cpu-py3.12-1.0.0`. Agent and submitted search code are offline. The verifier permits OpenRouter solely for the root-side audit; submission processes use UID 10001, a clean environment and a seccomp network block.
+8 CPUs, 16 GiB RAM, 64 GiB storage, no GPU; implementation time 120 minutes. Both images use `search-engine-bench-base:cpu-py3.12-1.0.0`. Agent and submitted search code are offline. The verifier permits OpenRouter solely for the root-side audit; submission processes use UID 10001, a clean environment and a seccomp network block.
 
 At build completion, each service restart and the relocation boundary, the verifier kills and waits for all live processes of the dedicated submission UID, including detached sessions and live worker threads with an exited leader. After those processes exit, it removes System V shared memory, message queues and semaphore sets owned or created by that UID, then verifies none remain. Unreadable IPC tables, failed removal or residual objects invalidate retrieval. Index validation accepts only directories and regular files. Service processes use a Landlock allowlist for `/app`, the current index and system runtime files; the original corpus remains inaccessible through canonical paths or aliases. The root verifier retains its own corpus maps without changing read-only mounts.
 

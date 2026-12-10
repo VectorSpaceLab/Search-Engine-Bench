@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Launch a Search-SWE task with separately configured agent and judge services."""
+"""Launch a Search-Engine Bench task with separately configured agent and judge services."""
 
 import argparse
 from contextlib import contextmanager, nullcontext
@@ -19,9 +19,9 @@ REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / "src"))
 # Regrade can load this checkout inside an already-imported older CLI package.
-from src.search_swe.harbor_compat import HARBOR_VERSION, legacy_gpu_override
-from search_swe import harbor_native, harnesses, pi_models
-from search_swe.configuration import AGY_OPENROUTER_EFFORTS
+from src.seb_cli.harbor_compat import HARBOR_VERSION, legacy_gpu_override
+from seb_cli import harbor_native, harnesses, pi_models
+from seb_cli.configuration import AGY_OPENROUTER_EFFORTS
 from scripts.evaluation.docker_dns import parse_servers
 from scripts.task_paths import select_task, task_key
 from scripts.assets.download_assets import destination_path, read_manifest, relative_path
@@ -81,7 +81,7 @@ def native_job(command, name, model, plan, env):
         agent["model_name"] = harbor_native.native_model(name, model)
         agent["kwargs"].update(search_swe_native_name=name, search_swe_setup_hosts=plan["setup_hosts"],
                                search_swe_files=files)
-    with tempfile.TemporaryDirectory(prefix="search-swe-agent-") as directory:
+    with tempfile.TemporaryDirectory(prefix="seb-agent-") as directory:
         path = Path(directory) / "job.json"
         path.write_text(json.dumps({"agents": [agent]}))
         path.chmod(0o600)
@@ -252,7 +252,7 @@ def main():
     env = {**file_env, **os.environ}
     try:
         native_options = harbor_native.load_options(args.agent_config) if args.native else {}
-        requested_version = args.agent_version if args.agent_version is not None else env.get("SEARCH_SWE_AGENT_VERSION") or None
+        requested_version = args.agent_version if args.agent_version is not None else env.get("SEB_AGENT_VERSION") or None
         agent_version = harnesses.resolve_version(args.agent, requested_version,
                             native_options.get("kwargs", {}).get("version"), REPO)
         harnesses.install_spec(args.agent, agent_version, REPO)

@@ -9,7 +9,7 @@ artifacts = [
 ]
 
 [task]
-name = "search-swe/icsi-meeting-memory"
+name = "search-engine-bench/icsi-meeting-memory"
 version = "1.0.0"
 description = "Build a compact conversational memory, a retriever, and a grounded answerer over long meeting transcripts."
 authors = [{ name = "Haoran Jin" }]

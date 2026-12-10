@@ -6,7 +6,7 @@
       "size_bytes": 470982872,
       "sha256": "a87991aa19c7a9244520c0f2fdf299b83c49cf2aafd95d7b006189256aac05de",
       "source": {
-        "repo_id": "search-swe/Search-SWE",
+        "repo_id": "search-engine-bench/Search-Engine-Bench",
         "repo_type": "dataset",
         "revision": "39235bf2ee2378473af70d245b6d8d329e7920a6",
         "filename": "tasks/financial-report-qa/data/corpus/reports.jsonl"

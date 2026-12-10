@@ -21,7 +21,7 @@ from scripts.assets.download_assets import destination_path, restore
 from scripts.assets.prepare_hf_upload import prepare
 from scripts.task_paths import select_task
 
-SCAFFOLD = SCRIPTS.parent / ".agents/skills/create-searchswe-task/scripts/scaffold_task.py"
+SCAFFOLD = SCRIPTS.parent / ".agents/skills/create-seb-task/scripts/scaffold_task.py"
 
 
 class TaskWorkflow(unittest.TestCase):
@@ -42,10 +42,10 @@ class TaskWorkflow(unittest.TestCase):
         self.git("config", "user.email", "maintainer@example.test")
         (self.repo / ".gitignore").write_text("__pycache__/\n/jobs/\n")
         shutil.copytree(SCRIPTS, self.repo / "scripts", ignore=shutil.ignore_patterns("tests", "__pycache__"))
-        shutil.copytree(SCRIPTS.parent / "src/search_swe", self.repo / "src/search_swe",
+        shutil.copytree(SCRIPTS.parent / "src/seb_cli", self.repo / "src/seb_cli",
                         ignore=shutil.ignore_patterns("__pycache__"))
-        shutil.copytree(SCRIPTS.parent / ".agents/skills/maintain-searchswe-task",
-                        self.repo / ".agents/skills/maintain-searchswe-task",
+        shutil.copytree(SCRIPTS.parent / ".agents/skills/maintain-seb-task",
+                        self.repo / ".agents/skills/maintain-seb-task",
                         ignore=shutil.ignore_patterns("__pycache__", "test_*.py"))
         self.git("add", ".")
         self.git("commit", "-qm", "base")
@@ -103,7 +103,7 @@ class TaskWorkflow(unittest.TestCase):
         content = b"fixture corpus\n"
         entry = {"path": "data/corpus.txt", "size_bytes": len(content),
                  "sha256": hashlib.sha256(content).hexdigest(),
-                 "source": {"repo_id": "search-swe/Search-SWE", "repo_type": "dataset", "revision": "a" * 40,
+                 "source": {"repo_id": "search-engine-bench/Search-Engine-Bench", "repo_type": "dataset", "revision": "a" * 40,
                             "filename": f"tasks/{'example-search' if task == self.task else task.name}/corpus.txt"}}
         (task / "assets.json").write_text(json.dumps({"schema_version": 1, "files": [entry]}))
         data = self.root / "new-data"
@@ -171,7 +171,7 @@ class TaskWorkflow(unittest.TestCase):
         config.write_text(original.replace("[metadata]", '[metadata]\ntask_type = "create"'))
         self.assertTrue(any("unsupported metadata field: task_type" in error for error in check_package(self.repo, self.task)))
         config.write_text(original)
-        config.write_text(original.replace("search-swe/example-search", "search-swe/different-search"))
+        config.write_text(original.replace("search-engine-bench/example-search", "search-engine-bench/different-search"))
         self.assertTrue(any("Expected task name" in error for error in check_package(self.repo, self.task)))
 
     def test_validator_scans_payload_secret_forced_asset_author_id_and_ignore_rules(self):
@@ -349,8 +349,8 @@ a.result_json.write_text(json.dumps({'environment': {'FIXTURE_PREPARED': 'ready'
     def test_merge_ready_keeps_asset_integrity_requirements_for_all_sources(self):
         entry, _ = self.asset()
         for repo_id, filename in (
-            ("search-swe/Search-SWE", "tasks/example-search/corpus.txt"),
-            ("search-swe/Search-SWE", "tasks/other-search/corpus.txt"),
+            ("search-engine-bench/Search-Engine-Bench", "tasks/example-search/corpus.txt"),
+            ("search-engine-bench/Search-Engine-Bench", "tasks/other-search/corpus.txt"),
             ("upstream/public-corpus", "corpus.txt"),
         ):
             entry["source"]["repo_id"] = repo_id

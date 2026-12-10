@@ -1,17 +1,17 @@
 <p align="center">
-  <img src="assets/hero.png" alt="Search-SWE——评测编码智能体构建和优化搜索引擎的能力">
+  <img src="assets/hero.png" alt="Search-Engine Bench——评测编码智能体构建和优化搜索引擎的能力">
 </p>
 
 <h1 align="center">
-  Search-SWE
+  Search-Engine Bench
   <br>
   <sub>🔍 评测编码智能体构建和优化搜索引擎的能力。 🤖</sub>
 </h1>
 
 <p align="center">
-  <a href="https://search-swe.github.io/"><img src="https://img.shields.io/badge/Homepage-Search--SWE-0E9B9B?style=for-the-badge&logo=githubpages&logoColor=white" alt="Search-SWE 项目主页"></a>
-  <a href="https://search-swe.github.io/tasks.html"><img src="https://img.shields.io/badge/Task_Gallery-Browse-5865F2?style=for-the-badge" alt="Search-SWE 任务展示"></a>
-  <a href="https://huggingface.co/datasets/search-swe/Search-SWE"><img src="https://img.shields.io/badge/HuggingFace-Search--SWE-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black" alt="Hugging Face 上的 Search-SWE 数据集"></a>
+  <a href="https://search-engine-bench.github.io/"><img src="https://img.shields.io/badge/Homepage-Search--Engine_Bench-0E9B9B?style=for-the-badge&logo=githubpages&logoColor=white" alt="Search-Engine Bench 项目主页"></a>
+  <a href="https://search-engine-bench.github.io/tasks.html"><img src="https://img.shields.io/badge/Task_Gallery-Browse-5865F2?style=for-the-badge" alt="Search-Engine Bench 任务展示"></a>
+  <a href="https://huggingface.co/datasets/search-engine-bench/Search-Engine-Bench"><img src="https://img.shields.io/badge/HuggingFace-Search--Engine_Bench-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black" alt="Hugging Face 上的 Search-Engine Bench 数据集"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-lightgrey?style=for-the-badge&logo=apache&logoColor=white" alt="许可证：Apache 2.0"></a>
 </p>
 
@@ -19,11 +19,11 @@
   <a href="README.md">English</a> · <b>简体中文</b>
 </p>
 
-> *Note: Search-SWE 是一个持续演进的项目，任务、文档和评测结果仍在不断更新。*
+> *Note: Search-Engine Bench 是一个持续演进的项目，任务、文档和评测结果仍在不断更新。*
 
 ## 📖 概述
 
-Search-SWE 评估编码智能体能否在固定资源约束下**实现和优化**真实的搜索系统。
+Search-Engine Bench 评估编码智能体能否在固定资源约束下**实现和优化**真实的搜索系统。
 任务涵盖查询理解、索引、检索、排序和表示学习，应用场景包括文档搜索、代码搜索
 和多模态检索。
 
@@ -42,8 +42,8 @@ Search-SWE 评估编码智能体能否在固定资源约束下**实现和优化*
 ### 通过 CLI 运行
 
 ```bash
-pip install search-swe
-search-swe run
+pip install search-engine-bench-cli
+seb-cli run
 ```
 
 按提示选择仓库路径、harness/provider/model、API key、任务及顺序或并行运行方式。
@@ -51,8 +51,8 @@ search-swe run
 的数据和模型，并将日志与结果保存在 checkout 下的 `jobs/evaluations/`。
 下载前会展示任务数据、缓存的位置及所需磁盘空间；将缓存放到其他磁盘的方法见[资源说明](docs/evaluation/assets.md)。
 
-使用 `search-swe info` 检查本地仓库的兼容性并查看任务数。
-在两批评测之间使用 `search-swe update` 获取新贡献的任务。
+使用 `seb-cli info` 检查本地仓库的兼容性并查看任务数。
+在两批评测之间使用 `seb-cli update` 获取新贡献的任务。
 
 Submission API key **必须配置**固定的 [OpenRouter 模型白名单](docs/evaluation/submission-models.md)：
 共享 key 为 **47 个模型**，`reasoning-query-rewriting` 专用 key 为 **17 个模型**。
@@ -61,19 +61,19 @@ Coding agent 和 judge 的 key 使用各自独立的模型权限。
 
 ### 通过自己的 agent 运行
 
-将 [run-searchswe-evaluation](skills/run-searchswe-evaluation/SKILL.md) 安装到
+将 [run-seb-evaluation](skills/run-seb-evaluation/SKILL.md) 安装到
 自己的 coding agent，任选一种安装方式（以下以 Codex 为例）：
 
 ```bash
-npx skills add VectorSpaceLab/Search-SWE --skill run-searchswe-evaluation -a codex
+npx skills add VectorSpaceLab/Search-Engine-Bench --skill run-seb-evaluation -a codex
 
 # 或使用 GitHub CLI：
-gh skill install VectorSpaceLab/Search-SWE skills/run-searchswe-evaluation --agent codex
+gh skill install VectorSpaceLab/Search-Engine-Bench skills/run-seb-evaluation --agent codex
 ```
 
 然后告诉 agent：
 
-> 使用 run-searchswe-evaluation，以 Codex + OpenRouter + openai/gpt-6-luna、
+> 使用 run-seb-evaluation，以 Codex + OpenRouter + openai/gpt-6-luna、
 > max 推理强度运行 agentic-search。协助我在本地配置缺少的 key，跟踪运行并汇报结果。
 
 详细说明见 [CLI 参数](docs/evaluation/cli.md)、[agent 配置](docs/evaluation/quickstart.md#run-with-your-agent)及
@@ -88,15 +88,15 @@ gh skill install VectorSpaceLab/Search-SWE skills/run-searchswe-evaluation --age
 - **配置运行主机：**[凭证、GPU 与单任务启动器](docs/evaluation/runtime.md)。
 - **贡献任务：**[任务构建、模型反馈与审查](docs/contributing/tasks.md)。
 
-任务介绍和评测结果可在[项目主页](https://search-swe.github.io/)查看，主页由
-[独立仓库](https://github.com/search-swe/search-swe.github.io)维护。
+任务介绍和评测结果可在[项目主页](https://search-engine-bench.github.io/)查看，主页由
+[独立仓库](https://github.com/search-engine-bench/search-engine-bench.github.io)维护。
 
 ## 🤝 参与贡献
 
 欢迎参与贡献。创建新任务或大幅修改已有任务时，请先使用 [`.agents/`](.agents/AGENTS.md)
 中的工作流和 skills，包括
-[`create-searchswe-task`](.agents/skills/create-searchswe-task/SKILL.md)（任务投稿）和
-[`maintain-searchswe-task`](.agents/skills/maintain-searchswe-task/SKILL.md)（PR 审查与发布）。验证要求和
+[`create-seb-task`](.agents/skills/create-seb-task/SKILL.md)（任务投稿）和
+[`maintain-seb-task`](.agents/skills/maintain-seb-task/SKILL.md)（PR 审查与发布）。验证要求和
 PR 说明见[贡献入口](CONTRIBUTING.md)与[贡献指南](docs/contributing/tasks.md)。
 
 任务构建还包括使用配置好的编码模型试跑，检查执行轨迹和评测结果，并根据反馈

@@ -6,10 +6,10 @@ artifacts = [
 ]
 
 [task]
-name = "search-swe/agentic-search"
+name = "search-engine-bench/agentic-search"
 version = "1.0.0"
 description = "Optimize a ReAct retrieval starter to return five documents per query, scored by Gold Recall@5."
-authors = [{ name = "Search-SWE" }]
+authors = [{ name = "Search-Engine Bench" }]
 keywords = ["BrowseComp-Plus", "information-retrieval", "multi-constraint-retrieval"]
 
 [metadata]

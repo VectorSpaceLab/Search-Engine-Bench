@@ -1,4 +1,4 @@
-FROM docker.io/hanhainebula/search-swe-base:gpu-cu13.0-py3.12-1.0.0
+FROM docker.io/hanhainebula/search-engine-bench-base:gpu-cu13.0-py3.12-1.0.0
 RUN /opt/conda/bin/python -m pip install --no-cache-dir --index-url https://pypi.tuna.tsinghua.edu.cn/simple "nvidia-ml-py==13.580.82"
 RUN useradd --create-home --uid 10001 --user-group submission && mkdir -p /app /task/runtime /task/docs /task/baselines /opt/harbor
 COPY runtime/ /task/runtime/

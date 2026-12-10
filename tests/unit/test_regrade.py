@@ -14,8 +14,8 @@ from harbor.models.trial.config import TrialConfig
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
-from search_swe.cli import main
-from search_swe.regrade import result_summary
+from seb_cli.cli import main
+from seb_cli.regrade import result_summary
 
 
 def fixture(work):
@@ -32,7 +32,7 @@ def fixture(work):
     (task / "task.toml").write_text("""
 artifacts = ["/app/submission", "/logs/agent/trajectory.json"]
 [task]
-name = "search-swe/fixture-regrade"
+name = "search-engine-bench/fixture-regrade"
 [environment]
 cpus = 1
 memory_mb = 512
@@ -53,7 +53,7 @@ environment_mode = "separate"
          "type": "file", "status": "ok"},
     ]))
     config = {"task": {"path": str(task)}, "agent": {"name": "codex", "model_name": "provider/original"}}
-    result = {"id": str(uuid4()), "task_name": "search-swe/fixture-regrade", "trial_name": "original",
+    result = {"id": str(uuid4()), "task_name": "search-engine-bench/fixture-regrade", "trial_name": "original",
               "trial_uri": source.as_uri(), "task_id": {"path": str(task)}, "task_checksum": "original-hash",
               "config": config, "agent_info": {"name": "codex", "version": "test",
                                                "model_info": {"name": "original", "provider": "provider"}}}
@@ -79,7 +79,7 @@ class RegradeTests(unittest.TestCase):
         return code, output.getvalue() + error.getvalue()
 
     def test_preview_checks_inputs_without_side_effects(self):
-        with patch("search_swe.runner.doctor", side_effect=AssertionError("started preflight")):
+        with patch("seb_cli.runner.doctor", side_effect=AssertionError("started preflight")):
             code, output = self.invoke("--dry-run")
             self.assertEqual(code, 0, output)
             self.assertIn(self.original["id"], output)
@@ -101,9 +101,9 @@ class RegradeTests(unittest.TestCase):
         self.task.rename(formula)
         (formula / "task.toml").write_bytes((ROOT / "tasks" / name / "task.toml").read_bytes())
         (self.source / "result.json").write_text(json.dumps({
-            **self.original, "task_name": f"search-swe/{name}",
+            **self.original, "task_name": f"search-engine-bench/{name}",
         }))
-        with patch("search_swe.runner.doctor", side_effect=AssertionError("started preflight")):
+        with patch("seb_cli.runner.doctor", side_effect=AssertionError("started preflight")):
             for flags in (("--dry-run",), ()):
                 with self.subTest(flags=flags):
                     code, output = self.invoke(*flags)
@@ -140,7 +140,7 @@ class RegradeTests(unittest.TestCase):
             evaluation = verifier / f"{name}-eval/evaluation.json"
             evaluation.parent.mkdir(parents=True)
             (trial / "result.json").write_text(json.dumps({
-                **self.original, "task_name": f"search-swe/{name}",
+                **self.original, "task_name": f"search-engine-bench/{name}",
                 "verifier_result": {"rewards": {"reward": 0}},
             }))
             for judge_errors in (1, 0, None):
@@ -159,7 +159,7 @@ class RegradeTests(unittest.TestCase):
                     self.assertEqual(report["status"], "invalid-measurement" if judge_errors == 1 else "completed")
 
     def test_only_verifier_is_configured_and_zero_reward_is_preserved(self):
-        from search_swe import runner
+        from seb_cli import runner
         launcher = runner.backend(self.checkout, "evaluation/run_task")
         space = runner.backend(self.checkout, "assets/asset_space")
         (self.task / "task.toml").write_text((self.task / "task.toml").read_text().replace(

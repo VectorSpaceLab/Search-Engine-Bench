@@ -4,7 +4,7 @@ from contextlib import contextmanager
 import os
 
 from harbor.utils.env import is_sensitive_env_key
-from src.search_swe.harbor_compat import PROVIDERS, provider_variables
+from src.seb_cli.harbor_compat import PROVIDERS, provider_variables
 
 # Native adapters read these account/provider selectors as well as API keys.
 # Only explicitly selected native env values should control their auth route.

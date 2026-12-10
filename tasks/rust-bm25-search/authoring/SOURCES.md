@@ -31,7 +31,7 @@ before publication. No new dataset license or redistribution grant is asserted
 here. The dataset page requests citation of the
 [MS MARCO dataset paper](https://arxiv.org/abs/1611.09268).
 
-Both images use `docker.io/hanhainebula/search-swe-base:cpu-py3.12-1.0.0`.
+Both images use `docker.io/hanhainebula/search-engine-bench-base:cpu-py3.12-1.0.0`.
 The locally inspected base digest is
 `sha256:1350a3043b3c49388b48dd5a0c2e3d91e9071f87359dbe63a2c26f055acb0cd2`.
 It supplies Pyserini 1.4.0 and Java 21. The Rust 1.85.1 distribution's source

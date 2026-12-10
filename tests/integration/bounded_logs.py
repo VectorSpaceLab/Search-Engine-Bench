@@ -39,7 +39,7 @@ def prepare_task(work):
     shutil.copyfile(SOURCE / 'tests/docker-compose.yaml', tests / 'docker-compose.yaml')
     for helper in ('integrity_gate.py', 'development.py', 'cgroup_resources.py', 'v1_oom.py'):
         shutil.copyfile(SOURCE / 'tests' / helper, tests / helper)
-    (tests / 'Dockerfile').write_text('FROM hanhainebula/search-swe-base:cpu-py3.12-1.0.0\nCOPY . /tests/\nRUN chmod -R a+rX /tests && chmod 755 /tests/test.sh\n')
+    (tests / 'Dockerfile').write_text('FROM hanhainebula/search-engine-bench-base:cpu-py3.12-1.0.0\nCOPY . /tests/\nRUN chmod -R a+rX /tests && chmod 755 /tests/test.sh\n')
     (tests / 'test.sh').write_text('''#!/bin/bash
 set -euo pipefail
 cd /tests

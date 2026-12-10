@@ -39,7 +39,7 @@ Apache-2.0.
 
 | Repository | Type | Immutable revision | Files |
 | --- | --- | --- | ---: |
-| search-swe/Search-SWE | dataset | 8bd2c2c661e9ebf33925a5b110630af6dd923fbc | 5,297 |
+| search-engine-bench/Search-Engine-Bench | dataset | 8bd2c2c661e9ebf33925a5b110630af6dd923fbc | 5,297 |
 | vidore/colqwen2.5-base | model | 92908120384b7a2110c5beda3ab29cbdb2c08e49 | 14 |
 | vidore/colqwen2.5-v0.2 | model | dcbe8d9cede518bce830488364ba0e40c873645b | 13 |
 

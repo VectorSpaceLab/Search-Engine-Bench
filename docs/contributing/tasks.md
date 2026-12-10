@@ -3,8 +3,8 @@
 [Documentation index](../README.md)
 
 This guide takes a new task from an idea to a reviewable PR. For agent-assisted
-work, invoke `$create-searchswe-task` or ask your agent to follow the
-[task-authoring skill](../../.agents/skills/create-searchswe-task/SKILL.md).
+work, invoke `$create-seb-task` or ask your agent to follow the
+[task-authoring skill](../../.agents/skills/create-seb-task/SKILL.md).
 To run existing tasks, start with the [evaluation quick start](../evaluation/quickstart.md).
 
 ## 1. Create the task package
@@ -13,14 +13,14 @@ Fork the repository, clone your fork, and create a contribution branch.
 Before scaffolding, inspect one or two similar reviewed tasks under `tasks/` for
 structure. Record their paths and relevance in `VALIDATION.md`, and establish
 your own task's data, metrics and resource limits. The
-[authoring contract](../../.agents/skills/create-searchswe-task/references/task-authoring.md)
+[authoring contract](../../.agents/skills/create-seb-task/references/task-authoring.md)
 provides the detailed package requirements.
 
 Use a Python 3.12+ environment and run these commands from the checkout root:
 
 ```bash
 pip install -e .
-python .agents/skills/create-searchswe-task/scripts/scaffold_task.py example-search \
+python .agents/skills/create-seb-task/scripts/scaffold_task.py example-search \
   --author 'Alice Example' --hardware cpu
 ```
 
@@ -31,7 +31,7 @@ and active PRs for collisions. A PR may include multiple tasks.
 
 Use `--hardware gpu` when execution needs a GPU, and repeat `--author` for
 coauthors. Record actual authors in `task.toml` and use a Git email linked to
-your GitHub account. The scaffold sets `task.name` to `search-swe/<task-name>`;
+your GitHub account. The scaffold sets `task.name` to `search-engine-bench/<task-name>`;
 complete its prompts and verifier before running the task.
 
 ## 2. Complete the task and its inputs
@@ -67,7 +67,7 @@ Keep credentials, downloaded inputs/models, job outputs and author-only
 solutions outside Git. Isolate verifier inputs and grading code from the
 coding agent and submitted program. Declare permitted external services in the
 task's resource documentation. Use
-[`metadata.configuration`](../../.agents/skills/create-searchswe-task/references/assets-and-resources.md)
+[`metadata.configuration`](../../.agents/skills/create-seb-task/references/assets-and-resources.md)
 in `task.toml` to give the CLI setup descriptions, guidance and required flags
 for task-specific environment variables.
 
@@ -75,7 +75,7 @@ Fixed inputs can reference public upstream Hugging Face datasets directly.
 Record provenance and usage terms, then pin the exact filename, full immutable
 40-character commit SHA, size and SHA-256 in `assets.json`. Model files retain
 their original repository pins. For new redistributable inputs, use a personal
-public dataset following the [development-data guide](../../.agents/skills/create-searchswe-task/references/publication.md#development-personal-temporary-dataset).
+public dataset following the [development-data guide](../../.agents/skills/create-seb-task/references/publication.md#development-personal-temporary-dataset).
 Keep referenced files available throughout review and while released tasks
 still depend on them. Coordinate any official hosting with the maintainer in
 the PR.
@@ -89,7 +89,7 @@ python scripts/validation/check_tasks.py tasks/example-search
 git diff --check
 ```
 
-Follow the [validation steps](../../.agents/skills/create-searchswe-task/references/validation.md)
+Follow the [validation steps](../../.agents/skills/create-seb-task/references/validation.md)
 to check Compose configuration, container builds, and verifier known-good and
 negative cases. Run task-specific regressions; changes to shared tools also
 need the applicable [repository tests](../../tests/README.md).
@@ -97,7 +97,7 @@ need the applicable [repository tests](../../tests/README.md).
 Then run a coding-model trial with the CLI:
 
 ```bash
-search-swe run example-search
+seb-cli run example-search
 ```
 
 Choose the harness, provider, model and reasoning setting within your resource
@@ -117,7 +117,7 @@ preserving the intended difficulty. Revalidate affected checks and repeat the
 model trial when changes affect the task or scoring. Record the model settings,
 final tested revision, results, feedback and resulting changes in `VALIDATION.md`,
 along with any unrun checks and their blockers. The
-[model-evaluation workflow](../../.agents/skills/create-searchswe-task/references/model-evaluation.md)
+[model-evaluation workflow](../../.agents/skills/create-seb-task/references/model-evaluation.md)
 describes the feedback loop in detail.
 
 ## 4. Submit the PR
@@ -134,5 +134,5 @@ Enable **Allow edits from maintainers** where available so review fixes and
 asset pins can be updated in the same PR. Otherwise, apply agreed review changes
 in your branch. Keep validation evidence current as the task changes.
 
-Maintainers use the [task-review skill](../../.agents/skills/maintain-searchswe-task/SKILL.md)
+Maintainers use the [task-review skill](../../.agents/skills/maintain-seb-task/SKILL.md)
 for asset publication and merge checks.

@@ -2,7 +2,7 @@ schema_version = "1.4"
 artifacts = ["/app", "/logs/agent/trajectory.json"]
 
 [task]
-name = "search-swe/legal-stance-retrieval"
+name = "search-engine-bench/legal-stance-retrieval"
 version = "1.0.0"
 description = "Build stance-conditioned legal precedent retrieval over a supplied corpus, with examples and a local model."
 authors = [{ name = "Cooki-e" }]

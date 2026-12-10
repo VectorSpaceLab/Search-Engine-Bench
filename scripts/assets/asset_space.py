@@ -54,7 +54,7 @@ def plan(records, *, cache_dir=None, local_data_dir=None):
         reserve(target.parent, growth, min(size, existing))
         source = entry.get("source", {})
         if "repo_id" not in source or (local_data_dir is not None and
-                source.get("repo_id") == "search-swe/Search-SWE" and source.get("repo_type") == "dataset"):
+                source.get("repo_id") == "search-engine-bench/Search-Engine-Bench" and source.get("repo_type") == "dataset"):
             continue
         identity = tuple(source.get(key) for key in ("repo_id", "repo_type", "revision", "filename"))
         if identity in sources:

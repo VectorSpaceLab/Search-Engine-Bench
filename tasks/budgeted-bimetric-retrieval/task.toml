@@ -2,7 +2,7 @@ schema_version = "1.4"
 artifacts = ["/app", "/logs/agent/trajectory.json"]
 
 [task]
-name = "search-swe/budgeted-bimetric-retrieval"
+name = "search-engine-bench/budgeted-bimetric-retrieval"
 version = "1.0.0"
 description = "Improve retrieval over 250,000 NQ passages with 20 controlled expensive distances and two seconds per query."
 authors = [{name = "jianlyu"}]

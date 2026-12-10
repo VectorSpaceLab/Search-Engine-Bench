@@ -19,8 +19,8 @@ live model APIs.
 The portable authoring and maintainer skills also test their own workflows:
 
 ```bash
-python .agents/skills/create-searchswe-task/scripts/test_scaffold_task.py
-python .agents/skills/maintain-searchswe-task/scripts/test_maintainer_skill.py
+python .agents/skills/create-seb-task/scripts/test_scaffold_task.py
+python .agents/skills/maintain-seb-task/scripts/test_maintainer_skill.py
 ```
 
 ## Docker integration checks

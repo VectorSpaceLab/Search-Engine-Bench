@@ -17,7 +17,7 @@ from harbor.models.task.verifier_mode import (
     resolve_task_verifier_mode,
 )
 from harbor.models.trial.config import AgentConfig, EnvironmentConfig
-from search_swe.harbor_compat import resolve_trial_network_plan
+from seb_cli.harbor_compat import resolve_trial_network_plan
 
 from scripts.evaluation.harbor_agents import (
     PreinstalledClaudeCode,
@@ -237,9 +237,9 @@ class LauncherNetworkPolicy(unittest.TestCase):
 
     def test_harness_version_override_reaches_harbor(self):
         cases = (
-            ({"SEARCH_SWE_AGENT_VERSION": "0.163.0"}, (), "0.163.0"),
-            ({"SEARCH_SWE_AGENT_VERSION": "0.163.0"}, ("--agent-version", "0.164.0"), "0.164.0"),
-            ({"SEARCH_SWE_AGENT_VERSION": "0.163.0"}, ("--agent-version", "default"), "0.164.0"),
+            ({"SEB_AGENT_VERSION": "0.163.0"}, (), "0.163.0"),
+            ({"SEB_AGENT_VERSION": "0.163.0"}, ("--agent-version", "0.164.0"), "0.164.0"),
+            ({"SEB_AGENT_VERSION": "0.163.0"}, ("--agent-version", "default"), "0.164.0"),
         )
         for values, flags, expected in cases:
             with self.subTest(flags=flags):

@@ -116,7 +116,7 @@
       "size_bytes": 16653619,
       "sha256": "5e83cadbf0d47762a1a3aadb0883aaed6ce5d155206c22b4b6c1d89523cb8fc5",
       "source": {
-        "repo_id": "search-swe/Search-SWE",
+        "repo_id": "search-engine-bench/Search-Engine-Bench",
         "repo_type": "dataset",
         "revision": "2a2188f3a9426361da5f10c82a35148269574a92",
         "filename": "tasks/legal-stance-retrieval/data/corpus.jsonl"
@@ -127,7 +127,7 @@
       "size_bytes": 2419604,
       "sha256": "92851915af413282a6a92f74bd004f48294a002e19e4fa89715a86a59d1188bf",
       "source": {
-        "repo_id": "search-swe/Search-SWE",
+        "repo_id": "search-engine-bench/Search-Engine-Bench",
         "repo_type": "dataset",
         "revision": "2a2188f3a9426361da5f10c82a35148269574a92",
         "filename": "tasks/legal-stance-retrieval/data/examples/queries.jsonl"
@@ -138,7 +138,7 @@
       "size_bytes": 839038,
       "sha256": "7ae6f920d3d207a59fca3285da00efdea3d24724a6a406e710f70eee76b85368",
       "source": {
-        "repo_id": "search-swe/Search-SWE",
+        "repo_id": "search-engine-bench/Search-Engine-Bench",
         "repo_type": "dataset",
         "revision": "2a2188f3a9426361da5f10c82a35148269574a92",
         "filename": "tasks/legal-stance-retrieval/data/examples/ground_truth.jsonl"

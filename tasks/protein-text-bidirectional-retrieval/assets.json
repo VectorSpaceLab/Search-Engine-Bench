@@ -190,7 +190,7 @@
       "sha256": "23cfd82aa9843c4a1a182b5992c7dcbd0050ea2a4309638c9c33bb9b28e093a9",
       "mode": "0644",
       "source": {
-        "repo_id": "search-swe/Search-SWE",
+        "repo_id": "search-engine-bench/Search-Engine-Bench",
         "repo_type": "dataset",
         "revision": "3635ca4269c1a1122c2da50187d0db42f3f73006",
         "filename": "tasks/protein-text-bidirectional-retrieval/public/train/proteinkg25.jsonl"
@@ -202,7 +202,7 @@
       "sha256": "f47b03497c1c1f0cb9a0e3ba864f83de9b9f931288257a3c08c32814078dd732",
       "mode": "0644",
       "source": {
-        "repo_id": "search-swe/Search-SWE",
+        "repo_id": "search-engine-bench/Search-Engine-Bench",
         "repo_type": "dataset",
         "revision": "3635ca4269c1a1122c2da50187d0db42f3f73006",
         "filename": "tasks/protein-text-bidirectional-retrieval/public/train/swissprot.jsonl"
@@ -214,7 +214,7 @@
       "sha256": "ec746ebb6883d096e7c9d03747651fa3ebae4b54a450b9efd5230bd9bb304386",
       "mode": "0644",
       "source": {
-        "repo_id": "search-swe/Search-SWE",
+        "repo_id": "search-engine-bench/Search-Engine-Bench",
         "repo_type": "dataset",
         "revision": "3635ca4269c1a1122c2da50187d0db42f3f73006",
         "filename": "tasks/protein-text-bidirectional-retrieval/public/valid/proteinkg25/pairs.json"
@@ -226,7 +226,7 @@
       "sha256": "7f2a8e9a41a3b338a702d74a9e63c3fab5ac2715abe8875be1bdc10c5e8d28ac",
       "mode": "0644",
       "source": {
-        "repo_id": "search-swe/Search-SWE",
+        "repo_id": "search-engine-bench/Search-Engine-Bench",
         "repo_type": "dataset",
         "revision": "3635ca4269c1a1122c2da50187d0db42f3f73006",
         "filename": "tasks/protein-text-bidirectional-retrieval/public/valid/proteinkg25/protein.jsonl"
@@ -238,7 +238,7 @@
       "sha256": "6682792b1718be93596aa41fd9d4e933a90da2ffbff0241d214380d3180eed6e",
       "mode": "0644",
       "source": {
-        "repo_id": "search-swe/Search-SWE",
+        "repo_id": "search-engine-bench/Search-Engine-Bench",
         "repo_type": "dataset",
         "revision": "3635ca4269c1a1122c2da50187d0db42f3f73006",
         "filename": "tasks/protein-text-bidirectional-retrieval/public/valid/proteinkg25/text.jsonl"
@@ -250,7 +250,7 @@
       "sha256": "8e1ca18eeb5fc005c6123c707b7d9ac6531942fdff3d5624349ef57686240cbc",
       "mode": "0644",
       "source": {
-        "repo_id": "search-swe/Search-SWE",
+        "repo_id": "search-engine-bench/Search-Engine-Bench",
         "repo_type": "dataset",
         "revision": "3635ca4269c1a1122c2da50187d0db42f3f73006",
         "filename": "tasks/protein-text-bidirectional-retrieval/public/valid/swissprot/pairs.json"
@@ -262,7 +262,7 @@
       "sha256": "b3926d59bd54e25d8fcb5895c1302ea3066ad759deb0da2a8aed901a4648cf10",
       "mode": "0644",
       "source": {
-        "repo_id": "search-swe/Search-SWE",
+        "repo_id": "search-engine-bench/Search-Engine-Bench",
         "repo_type": "dataset",
         "revision": "3635ca4269c1a1122c2da50187d0db42f3f73006",
         "filename": "tasks/protein-text-bidirectional-retrieval/public/valid/swissprot/protein.jsonl"
@@ -274,7 +274,7 @@
       "sha256": "d7bcaf9bd500db125177d076c43af0ab77c005d092d3d32a167cb99248844aea",
       "mode": "0644",
       "source": {
-        "repo_id": "search-swe/Search-SWE",
+        "repo_id": "search-engine-bench/Search-Engine-Bench",
         "repo_type": "dataset",
         "revision": "3635ca4269c1a1122c2da50187d0db42f3f73006",
         "filename": "tasks/protein-text-bidirectional-retrieval/public/valid/swissprot/text.jsonl"

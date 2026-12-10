@@ -3,7 +3,7 @@ schema_version = "1.4"
 artifacts = ["/app"]
 
 [task]
-name = "search-swe/code-context-retrieval"
+name = "search-engine-bench/code-context-retrieval"
 version = "1.0.0"
 description = "Retrieve source regions needed to understand and address an issue in a fixed repository snapshot."
 authors = [{ name = "Bingyu" }]

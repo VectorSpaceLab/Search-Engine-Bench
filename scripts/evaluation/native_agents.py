@@ -18,8 +18,8 @@ from scripts.evaluation.bounded_logs import FinalizeBoundedLogs
 
 class NativeLifecycle(ScopedHarborAuth, ManagedHarness):
     def __init__(self, *args, search_swe_native_name=None, search_swe_setup_hosts=(), search_swe_files=(), **kwargs):
-        from search_swe import harnesses
-        from search_swe.harbor_native import registry
+        from seb_cli import harnesses
+        from seb_cli.harbor_native import registry
         self.HARNESS_NAME = search_swe_native_name or self.HARNESS_NAME
         selected = harnesses.resolve_version(self.HARNESS_NAME, kwargs.get("version"))
         self._search_swe_expected_version = selected
@@ -32,7 +32,7 @@ class NativeLifecycle(ScopedHarborAuth, ManagedHarness):
             from harbor.agents.installed.acp_registry import registry_spec_from_agent_name
             kwargs.setdefault("registry_spec", registry_spec_from_agent_name(self.HARNESS_NAME))
         if kwargs.get("model_name"):
-            from search_swe.harbor_native import native_model
+            from seb_cli.harbor_native import native_model
             kwargs["model_name"] = native_model(self.HARNESS_NAME, kwargs["model_name"])
         with agent_environment(kwargs.get("extra_env") or {}):
             super().__init__(*args, **kwargs)
@@ -45,7 +45,7 @@ class NativeLifecycle(ScopedHarborAuth, ManagedHarness):
         return super().parse_options(options, env)
 
     async def setup(self, environment):
-        from search_swe.harbor_native import HOST
+        from seb_cli.harbor_native import HOST
         original = environment.network_policy
         install_hosts = set(self._search_swe_setup_hosts)
         # Include literal distribution hosts declared by this trusted Harbor adapter.
@@ -117,7 +117,7 @@ class AntigravityOpenRouter:
 
 
 def native_class(name, openrouter=False):
-    from search_swe.harbor_native import agent_class
+    from seb_cli.harbor_native import agent_class
     base = agent_class(name)
     converter = {"pi": PiTrajectory, "antigravity-cli": AntigravityTrajectory}.get(name)
     mixins = (converter,) if converter else ()
@@ -137,7 +137,7 @@ def __getattr__(attribute):
     if attribute == "OpenRouterAntigravity":
         return native_class("antigravity-cli", openrouter=True)
     if attribute.startswith("Harness_"):
-        from search_swe.harbor_native import registry
+        from seb_cli.harbor_native import registry
         name = attribute.removeprefix("Harness_").replace("_", "-")
         if name in registry():
             return native_class(name)

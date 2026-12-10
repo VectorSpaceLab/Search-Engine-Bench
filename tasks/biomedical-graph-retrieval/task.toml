@@ -6,7 +6,7 @@ artifacts = [
 ]
 
 [task]
-name = "search-swe/biomedical-graph-retrieval"
+name = "search-engine-bench/biomedical-graph-retrieval"
 version = "1.0.0"
 description = "Build a graph retrieval engine that returns complete node-ID answer sets under a per-query deadline."
 authors = [{ name = "Cooki-e" }]

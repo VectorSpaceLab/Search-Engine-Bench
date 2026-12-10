@@ -48,7 +48,7 @@ is MIT.
 | Repository | Type | Immutable revision | Files |
 | --- | --- | --- | ---: |
 | openai/clip-vit-base-patch32 | model | 3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268 | 8 |
-| search-swe/Search-SWE | dataset | 6df4714b27c7e5e24a01c4545725ee5475376aa7 | 1,489 |
+| search-engine-bench/Search-Engine-Bench | dataset | 6df4714b27c7e5e24a01c4545725ee5475376aa7 | 1,489 |
 
 The manifest records exact task-relative paths and asset bytes. Source pins do
 not change the corpus, examples, labels or model weights. Original upstream

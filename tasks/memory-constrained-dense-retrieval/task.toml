@@ -6,10 +6,10 @@ artifacts = [
 ]
 
 [task]
-name = "search-swe/memory-constrained-dense-retrieval"
+name = "search-engine-bench/memory-constrained-dense-retrieval"
 version = "1.0.0"
 description = "Build a memory-constrained dense-vector retrieval system over 1.5 million precomputed NQ corpus vectors."
-authors = [{ name = "Search-SWE" }]
+authors = [{ name = "Search-Engine Bench" }]
 keywords = ["search", "retrieval", "dense-retrieval", "vector-search", "nq", "memory-constrained", "cpu", "indexing"]
 
 [metadata]

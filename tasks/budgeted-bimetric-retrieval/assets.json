@@ -7,7 +7,7 @@
       "sha256": "91775ac5391c7d8ef43d4f441573dff081c54a83531beeaf27e3d3a7198d7f49",
       "mode": "0644",
       "source": {
-        "repo_id": "search-swe/Search-SWE",
+        "repo_id": "search-engine-bench/Search-Engine-Bench",
         "repo_type": "dataset",
         "revision": "3635ca4269c1a1122c2da50187d0db42f3f73006",
         "filename": "tasks/budgeted-bimetric-retrieval/v020/public/cheap.f32"
@@ -28,7 +28,7 @@
       "sha256": "94fdc82caa239bef860e5e4717e93e7e5947ada50bdc3c7cbac129d293cec1d5",
       "mode": "0644",
       "source": {
-        "repo_id": "search-swe/Search-SWE",
+        "repo_id": "search-engine-bench/Search-Engine-Bench",
         "repo_type": "dataset",
         "revision": "3635ca4269c1a1122c2da50187d0db42f3f73006",
         "filename": "tasks/budgeted-bimetric-retrieval/v020/public/corpus.parquet"
@@ -40,7 +40,7 @@
       "sha256": "a341442961897df119aa6fd42acd8fda1bd5c5883e0b910bd9802c3302cb1482",
       "mode": "0644",
       "source": {
-        "repo_id": "search-swe/Search-SWE",
+        "repo_id": "search-engine-bench/Search-Engine-Bench",
         "repo_type": "dataset",
         "revision": "3635ca4269c1a1122c2da50187d0db42f3f73006",
         "filename": "tasks/budgeted-bimetric-retrieval/v020/public/dev-qrels.tsv"
@@ -52,7 +52,7 @@
       "sha256": "21f2c63024a655d30be5e7aedf05213fdaf5fc833e159b0012ab198544b250e9",
       "mode": "0644",
       "source": {
-        "repo_id": "search-swe/Search-SWE",
+        "repo_id": "search-engine-bench/Search-Engine-Bench",
         "repo_type": "dataset",
         "revision": "3635ca4269c1a1122c2da50187d0db42f3f73006",
         "filename": "tasks/budgeted-bimetric-retrieval/v020/public/dev-queries.jsonl"
@@ -73,7 +73,7 @@
       "sha256": "9cc73e1ad727526f8eaf7a3b53ebfc70ff23db2dd32540b3750baa6673a2ecb1",
       "mode": "0600",
       "source": {
-        "repo_id": "search-swe/Search-SWE",
+        "repo_id": "search-engine-bench/Search-Engine-Bench",
         "repo_type": "dataset",
         "revision": "3635ca4269c1a1122c2da50187d0db42f3f73006",
         "filename": "tasks/budgeted-bimetric-retrieval/v020/verifier/expensive.f32"

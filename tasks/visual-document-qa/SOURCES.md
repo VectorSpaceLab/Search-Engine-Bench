@@ -46,7 +46,7 @@ No single replacement license is asserted for the combined material.
 | Repository | Type | Immutable revision | Files |
 | --- | --- | --- | ---: |
 | dwzhu/DocLensDatasets | dataset | 7a54da77adf09d2c88c67f1bbb725718260f1dc1 | 433 |
-| search-swe/Search-SWE | dataset | 299bcc817c8e795d8be1d20ad1dd39406be1263e | 436 |
+| search-engine-bench/Search-Engine-Bench | dataset | 299bcc817c8e795d8be1d20ad1dd39406be1263e | 436 |
 
 The manifest records exact task-relative paths and asset bytes. Source pins do
 not change the corpus, examples, labels or model weights. Original upstream

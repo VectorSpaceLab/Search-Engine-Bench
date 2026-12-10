@@ -6,7 +6,7 @@
 | --- | --- |
 | Task | `memory-constrained-dense-retrieval` |
 | Version | 1.0.0 |
-| Authors | Search-SWE |
+| Authors | Search-Engine Bench |
 | Primary metric | Accuracy@3 |
 | Compute | 16 CPUs; 0.5 GiB RAM; 100 GiB storage; 0 GPUs |
 | Agent / verifier time limits | 7200 s / 7200 s |
@@ -34,7 +34,7 @@ The challenge is to design an index, storage layout, and query path that work to
 
 Files are restored under the task's `data/` and mounted at `/task/data`. The hidden workload contains 20 queries, disjoint from public validation. Every hidden query is scored for both retrieval correctness and latency.
 
-The asset manifest fixes the packaged revision and each file's size and SHA-256. Its [source record](https://huggingface.co/datasets/search-swe/Search-SWE/blob/6713b1eb7474e0768e906a0151c76af92f0cfcdd/SOURCES.md) identifies BGE-large-en-v1.5 with L2 normalization, but does not record the original encoder revision. These are preserved frozen vectors, not a newly reconstructed embedding dataset. Original source attribution and terms apply; the collection does not grant a blanket license for all underlying materials.
+The asset manifest fixes the packaged revision and each file's size and SHA-256. Its [source record](https://huggingface.co/datasets/search-engine-bench/Search-Engine-Bench/blob/6713b1eb7474e0768e906a0151c76af92f0cfcdd/SOURCES.md) identifies BGE-large-en-v1.5 with L2 normalization, but does not record the original encoder revision. These are preserved frozen vectors, not a newly reconstructed embedding dataset. Original source attribution and terms apply; the collection does not grant a blanket license for all underlying materials.
 
 Document and query IDs are independent opaque random identifiers. Corpus vector rows and metadata are shuffled together, with vector values preserved bit for bit and relevance labels mapped consistently. Labels remain original NQ relevance judgments. Both splits were selected from full-corpus exact Top-3 hits, favoring small relevant-document margins over rank four and balancing those margins between splits. This margin is a difficulty proxy, not evidence of failure by a measured ANN baseline.
 
@@ -93,7 +93,7 @@ It uses `deepseek/deepseek-v4.1-flash` via OpenRouter through pinned RewardKit 0
 
 ## Running the Task
 
-From the repository root, follow the [quick start](../../docs/evaluation/quickstart.md) to install Search-SWE and prepare Docker. Use the [evaluation guide](../../docs/evaluation/runtime.md) to configure the selected agent and task credential profile. The [asset guide](../../docs/evaluation/assets.md) covers downloads, checksums, and cache options.
+From the repository root, follow the [quick start](../../docs/evaluation/quickstart.md) to install Search-Engine Bench and prepare Docker. Use the [evaluation guide](../../docs/evaluation/runtime.md) to configure the selected agent and task credential profile. The [asset guide](../../docs/evaluation/assets.md) covers downloads, checksums, and cache options.
 
 Configure the verifier's integrity-judge credentials using the evaluation guide. The candidate search system uses supplied vectors and does not require external model-service credentials.
 
@@ -126,4 +126,4 @@ The verifier snapshots each output immediately after observing client exit, in a
 
 - **Task source** — Experience
 - **Data source** — Natural Questions corpus with frozen BGE-large-en-v1.5 vectors.
-- **Provenance details** — [Published source record](https://huggingface.co/datasets/search-swe/Search-SWE/blob/6713b1eb7474e0768e906a0151c76af92f0cfcdd/SOURCES.md) and [asset manifest](assets.json)
+- **Provenance details** — [Published source record](https://huggingface.co/datasets/search-engine-bench/Search-Engine-Bench/blob/6713b1eb7474e0768e906a0151c76af92f0cfcdd/SOURCES.md) and [asset manifest](assets.json)

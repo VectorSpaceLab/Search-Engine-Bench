@@ -22,7 +22,7 @@ Build a CPU search engine over 1,056 tables in 206 opaque database groups. Given
 
 The catalog contains 935 public relationships and 2,926 sample rows, at most three per table. Original semantic table and column names remain visible; table and database identities use persistent opaque IDs. The catalog is byte-identical to versions 0.4.0 and 0.5.0: SHA-256 `d2231b44cf71f2e618fbe8bbe2b3a3664220154f079fb4f96f564c6fa25a6ac4`. No catalog descriptions, rows or joins were edited to fit the new questions. Earlier uniform description and compound-primary-key repairs remain in place. Multiple `primary_key: true` columns jointly form a compound key.
 
-Both images use `docker.io/hanhainebula/search-swe-base:cpu-py3.12-1.0.0`. Resources remain 16 CPUs, 32 GiB RAM and no GPU. Build/readiness/scored-response limits are 1,200/30/20 seconds, with an 8 GiB index. Coding and whole-verifier budgets remain 7,200 and 4,800 seconds respectively. Queries are sent individually; time cannot be pooled across questions.
+Both images use `docker.io/hanhainebula/search-engine-bench-base:cpu-py3.12-1.0.0`. Resources remain 16 CPUs, 32 GiB RAM and no GPU. Build/readiness/scored-response limits are 1,200/30/20 seconds, with an 8 GiB index. Coding and whole-verifier budgets remain 7,200 and 4,800 seconds respectively. Queries are sent individually; time cannot be pooled across questions.
 
 The agent starts with an empty `/app/submission`; that directory transfers to a fresh verifier along with the protected agent trajectory for the compliance audit. The verifier builds a new index and runs submitted commands as UID 10001, with submitted files read-only. Hidden questions, labels, trajectory and reward files remain protected. Queries follow the frozen hidden-file order. One synthetic warm-up precedes scored work; on failure, the process restarts and the actual query retains its full deadline.
 
@@ -108,7 +108,7 @@ python scripts/assets/download_assets.py --task join-aware-table-retrieval --ver
 python scripts/validation/check_tasks.py tasks/join-aware-table-retrieval
 ```
 
-The three public inputs are pinned in `assets.json` to `search-swe/Search-SWE` revision `2a2188f3a9426361da5f10c82a35148269574a92`, with exact sizes and SHA-256 hashes. This task has no model assets. See [RUN_RESULTS.md](RUN_RESULTS.md) for run evidence and publication status. Existing source terms and attribution remain applicable.
+The three public inputs are pinned in `assets.json` to `search-engine-bench/Search-Engine-Bench` revision `2a2188f3a9426361da5f10c82a35148269574a92`, with exact sizes and SHA-256 hashes. This task has no model assets. See [RUN_RESULTS.md](RUN_RESULTS.md) for run evidence and publication status. Existing source terms and attribution remain applicable.
 
 See [RUN_RESULTS.md](RUN_RESULTS.md) for recorded run outcomes and judge health, and [VALIDATION.md](VALIDATION.md) for validation evidence.
 

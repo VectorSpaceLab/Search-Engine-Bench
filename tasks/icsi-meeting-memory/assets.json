@@ -6,7 +6,7 @@
       "size_bytes": 12155329,
       "sha256": "d71fbbc8f233145e155131bd01b6c104a9a5c578379cb66bfa4c8c2bba54cb52",
       "source": {
-        "repo_id": "search-swe/Search-SWE",
+        "repo_id": "search-engine-bench/Search-Engine-Bench",
         "repo_type": "dataset",
         "revision": "d931a7d5645d84f54ee33258b63f7eaae528479f",
         "filename": "tasks/icsi-meeting-memory/data/history.jsonl"
@@ -17,7 +17,7 @@
       "size_bytes": 12709,
       "sha256": "eb94ebf274bf0e9ea1905c5fc819de748aa5a5f0a996a43c9fa2a6c9e8ea2923",
       "source": {
-        "repo_id": "search-swe/Search-SWE",
+        "repo_id": "search-engine-bench/Search-Engine-Bench",
         "repo_type": "dataset",
         "revision": "102f2baf7980f81220d8c5519ff97b3edd369e21",
         "filename": "tasks/icsi-meeting-memory/data/validation/evidence.jsonl"
@@ -28,7 +28,7 @@
       "size_bytes": 2412,
       "sha256": "4303e21c76d7cdd1c48507e1806d0b4f4a461d83cf697fc88d061838e7fb9f3d",
       "source": {
-        "repo_id": "search-swe/Search-SWE",
+        "repo_id": "search-engine-bench/Search-Engine-Bench",
         "repo_type": "dataset",
         "revision": "102f2baf7980f81220d8c5519ff97b3edd369e21",
         "filename": "tasks/icsi-meeting-memory/data/validation/ground_truth.jsonl"
@@ -39,7 +39,7 @@
       "size_bytes": 1208,
       "sha256": "a8ab358867ce1163e4bc12f827af4af1bb876658f7652d85defed64a9eb99c72",
       "source": {
-        "repo_id": "search-swe/Search-SWE",
+        "repo_id": "search-engine-bench/Search-Engine-Bench",
         "repo_type": "dataset",
         "revision": "102f2baf7980f81220d8c5519ff97b3edd369e21",
         "filename": "tasks/icsi-meeting-memory/data/validation/queries.jsonl"

@@ -78,7 +78,7 @@ See [VALIDATION.md](VALIDATION.md) for recorded run outcomes, judge health and v
 
 ## Running the Task
 
-From the Search-SWE root:
+From the Search-Engine Bench root:
 
 ```bash
 python scripts/assets/download_assets.py --task negative-constraint-retrieval --verify-only

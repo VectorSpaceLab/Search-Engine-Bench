@@ -16,7 +16,7 @@ import tempfile
 import uuid
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
-from search_swe import harnesses
+from seb_cli import harnesses
 
 VERSION_LINE = re.compile(r"^(?:codex-cli\s+|v)?(\d+(?:\.\d+)+(?:[A-Za-z0-9.+-]*))(?:\s+\(Claude Code\))?$")
 
@@ -50,12 +50,12 @@ async def image_identity(environment):
 
 
 def cache_root():
-    default = Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache") / "search-swe/harnesses"
-    root = Path(os.environ.get("SEARCH_SWE_HARNESS_CACHE") or default).expanduser().resolve()
+    default = Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache") / "search-engine-bench/harnesses"
+    root = Path(os.environ.get("SEB_HARNESS_CACHE") or default).expanduser().resolve()
     root.mkdir(parents=True, mode=0o700, exist_ok=True)
     info = root.stat()
     if info.st_uid != os.getuid() or stat.S_IMODE(info.st_mode) != 0o700:
-        raise ValueError("SEARCH_SWE_HARNESS_CACHE must be an owned private directory with mode 0700")
+        raise ValueError("SEB_HARNESS_CACHE must be an owned private directory with mode 0700")
     return root
 
 
@@ -133,7 +133,7 @@ async def install(environment, name, version=None, logs_dir=None):
     key = hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
     root = cache_root()
     entry = root / key
-    prefix = "/opt/search-swe/harnesses/" + name + "/" + spec["version"]
+    prefix = "/opt/search-engine-bench/harnesses/" + name + "/" + spec["version"]
     binary = prefix + "/bin/" + spec["command"]
     remote = "/tmp/search-swe-harness-" + uuid.uuid4().hex + ".tar.gz"
     try:
@@ -216,7 +216,7 @@ class ManagedHarness:
 
     async def setup(self, environment):
         from harbor.models.task.config import NetworkMode, NetworkPolicy
-        from search_swe.harbor_native import SETUP_HOSTS
+        from seb_cli.harbor_native import SETUP_HOSTS
         if harnesses.install_spec(self.HARNESS_NAME, getattr(self, "_version", None)) is None:
             return await super().setup(environment)
         original = environment.network_policy

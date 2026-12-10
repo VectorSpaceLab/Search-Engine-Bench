@@ -16,7 +16,7 @@
 
 ## Overview
 
-Author: **Bingyu**. This Search-SWE task uses MedQuant. The required deliverable is an executable retrieval system. Resources include labeled examples, Qwen3-Embedding-0.6B and documented OpenRouter/Jina APIs. No baseline implementation, authoring helper, or precomputed document vectors are provided to the agent.
+Author: **Bingyu**. This Search-Engine Bench task uses MedQuant. The required deliverable is an executable retrieval system. Resources include labeled examples, Qwen3-Embedding-0.6B and documented OpenRouter/Jina APIs. No baseline implementation, authoring helper, or precomputed document vectors are provided to the agent.
 
 ### Data and split
 

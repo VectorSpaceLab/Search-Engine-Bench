@@ -30,7 +30,7 @@ All remote manifest entries use immutable revisions.
 
 | Repository | Type | Immutable revision | Files |
 | --- | --- | --- | ---: |
-| search-swe/Search-SWE | dataset | ba49ab6cccbec42042e62e02b66eef30d73ca0c7 | 1 |
+| search-engine-bench/Search-Engine-Bench | dataset | ba49ab6cccbec42042e62e02b66eef30d73ca0c7 | 1 |
 
 4 small metadata/example files are bundled under the local paths in
 [assets.json](assets.json); those files need no separate upload.

@@ -28,7 +28,7 @@ class AntigravityCollection(unittest.TestCase):
     def test_usage_from_a_newer_harbor_stream(self):
         from harbor.models.agent.context import AgentContext
         from scripts.evaluation.native_agents import NativeAgent
-        from search_swe.harbor_compat import HARBOR_VERSION
+        from seb_cli.harbor_compat import HARBOR_VERSION
 
         agent = NativeAgent(search_swe_native_name="antigravity-cli", search_swe_openrouter=True,
                             model_name="google/gemini-4-argon", logs_dir=self.logs)

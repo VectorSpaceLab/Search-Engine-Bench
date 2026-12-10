@@ -6,7 +6,7 @@ artifacts = [
 ]
 
 [task]
-name = "search-swe/methodology-inspiration-retrieval"
+name = "search-engine-bench/methodology-inspiration-retrieval"
 version = "1.0.0"
 description = "Retrieve papers that provide methodological inspiration for scientific research problems."
 authors = [{ name = "Bingyu" }]

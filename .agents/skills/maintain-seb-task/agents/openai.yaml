@@ -1,0 +1,4 @@
+interface:
+  display_name: "Maintain Search-Engine Bench Task"
+  short_description: "Review task PRs and prepare approved tasks for merge"
+  default_prompt: "Use $maintain-seb-task to review this Search-Engine Bench task PR read-only and report validation and merge blockers."

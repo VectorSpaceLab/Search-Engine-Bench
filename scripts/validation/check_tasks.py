@@ -66,11 +66,11 @@ def check_package(repo, task, *, require_authors=True, merge_ready=False):
         task = select_task(repo, task.relative_to(repo).as_posix())
         config = tomllib.loads((task / "task.toml").read_text())
         expected = task.name
-        if config.get("task", {}).get("name") != f"search-swe/{expected}":
-            errors.append(f"Expected task name search-swe/{expected}")
+        if config.get("task", {}).get("name") != f"search-engine-bench/{expected}":
+            errors.append(f"Expected task name search-engine-bench/{expected}")
         authors = config.get("task", {}).get("authors", [])
         if require_authors and (not authors or any(not isinstance(a, dict) or not isinstance(a.get("name"), str)
-                              or a["name"].strip().lower() in ("", "search-swe", "your name", "author") for a in authors)):
+                              or a["name"].strip().lower() in ("", "search-engine bench", "search-engine-bench", "search-swe", "your name", "author") for a in authors)):
             errors.append("Actual task authors are required")
         shared, _ = check_release(repo, packages=[task])
         errors.extend(shared)
@@ -78,7 +78,7 @@ def check_package(repo, task, *, require_authors=True, merge_ready=False):
             for entry in read_manifest(task)["files"]:
                 source = entry.get("source", {})
                 if (source.get("repo_type") == "dataset"
-                        and source.get("repo_id") == "search-swe/Search-SWE"
+                        and source.get("repo_id") == "search-engine-bench/Search-Engine-Bench"
                         and "local_path" not in source):
                     # Published inputs may be shared by multiple task packages.
                     # The publishing helper restricts *new* files to their owner's

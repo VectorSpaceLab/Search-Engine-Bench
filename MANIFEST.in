@@ -1,5 +1,5 @@
 include LICENSE docs/evaluation/cli.md
-recursive-include src/search_swe *.py
-recursive-include src/search_swe/data *.json
-recursive-include src/search_swe/data *.toml
+recursive-include src/seb_cli *.py
+recursive-include src/seb_cli/data *.json
+recursive-include src/seb_cli/data *.toml
 global-exclude *.pyc

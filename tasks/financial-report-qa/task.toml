@@ -2,7 +2,7 @@ schema_version = "1.4"
 artifacts = ["/app", "/logs/agent/trajectory.json"]
 
 [task]
-name = "search-swe/financial-report-qa"
+name = "search-engine-bench/financial-report-qa"
 version = "1.0.0"
 description = "Retrieve supporting evidence and its original positions across a shared library of complete financial reports."
 authors = [{ name = "Haoran Jin" }]

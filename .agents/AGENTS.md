@@ -1,4 +1,4 @@
-# Search-SWE Task Workflow
+# Search-Engine Bench Task Workflow
 
 This is the contributor workflow entry point. Each skill contains its detailed
 guidance. Paths below are relative to the repository root unless expressed as
@@ -7,16 +7,16 @@ Markdown links.
 ## Route the request
 
 - **Create or substantially revise a task:** load
-  [create-searchswe-task](skills/create-searchswe-task/SKILL.md) and follow its
+  [create-seb-task](skills/create-seb-task/SKILL.md) and follow its
   workflow, references, and validation gates. If no native skill loader is
   available, open that `SKILL.md` directly. It can also be invoked independently
-  as `$create-searchswe-task`.
+  as `$create-seb-task`.
 - **Review or finalize a task PR as maintainer:** load
-  [maintain-searchswe-task](skills/maintain-searchswe-task/SKILL.md), independently
-  invocable as `$maintain-searchswe-task`. Default to read-only gh evidence review;
+  [maintain-seb-task](skills/maintain-seb-task/SKILL.md), independently
+  invocable as `$maintain-seb-task`. Default to read-only gh evidence review;
   use its bundled offline HF staging helper only at approved stages.
 - **Run an existing task:** use
-  [run-searchswe-evaluation](../skills/run-searchswe-evaluation/SKILL.md), also
+  [run-seb-evaluation](../skills/run-seb-evaluation/SKILL.md), also
   installable into an external agent. The CLI workflow is in `docs/evaluation/quickstart.md`
   and `docs/evaluation/cli.md`; the single-task backend is in `docs/evaluation/runtime.md`.
 - **Restore fixed inputs:** use `docs/evaluation/assets.md` and the existing download tools.

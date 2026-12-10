@@ -30,7 +30,7 @@ The current package has 5 public input rows and 4,392 held-out rows.
 | Repository | Type | Immutable revision | Files |
 | --- | --- | --- | ---: |
 | openai/clip-vit-base-patch32 | model | 3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268 | 8 |
-| search-swe/Search-SWE | dataset | 123a7045916faf4ba98422a6f9f4f2d4f047cdc9 | 125,229 |
+| search-engine-bench/Search-Engine-Bench | dataset | 123a7045916faf4ba98422a6f9f4f2d4f047cdc9 | 125,229 |
 
 The manifest records exact task-relative paths and asset bytes. Source pins do
 not change the corpus, examples, labels or model weights. Original upstream

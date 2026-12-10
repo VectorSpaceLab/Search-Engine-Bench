@@ -9,7 +9,7 @@ configuration and batch scheduling automatically.
 
 ## Prerequisites
 
-- Python 3.12+, Git and a compatible Search-SWE package and checkout.
+- Python 3.12+, Git and a compatible Search-Engine Bench package and checkout.
 - Native Linux x86_64, local rootful Docker through a Unix socket, and enough
   CPU, RAM and disk for the selected tasks. The gateway uses IPv4 and supports
   Docker without user namespace remapping.
@@ -17,7 +17,7 @@ configuration and batch scheduling automatically.
 - For GPU tasks, an NVIDIA GPU, a CUDA 13.0-compatible driver and Container Toolkit.
 - For bounded-storage tasks, the additional [storage prerequisites](#bounded-task-storage).
 
-Install with `pip install search-swe`, then use `search-swe doctor` for host
+Install with `pip install search-engine-bench-cli`, then use `seb-cli doctor` for host
 checks. Task libraries run in the published CPU/GPU
 [base images](../../docker/README.md); ordinary runs pull these images.
 See [data and models](assets.md) to plan space for task copies, cache and outputs.
@@ -63,7 +63,7 @@ and [CPU bandwidth control](https://docs.kernel.org/scheduler/sched-bwc.html).
 
 ## Select a task
 
-Use `search-swe list` to discover `tasks/*/task.toml`. Read the chosen package:
+Use `seb-cli list` to discover `tasks/*/task.toml`. Read the chosen package:
 
 | File | Details |
 | --- | --- |
@@ -85,7 +85,7 @@ uses the explicitly selected agent configuration and credential files.
 Keep credentials in ignored local files with mode `0600`, outside command-line
 arguments, logs, artifacts and image layers. `.env`, `.env.*` except `.env.example`,
 `*.local.toml` and `jobs/` are Git-ignored. The CLI can configure required keys
-with `search-swe configure TASK` or review them with `--edit-credentials`.
+with `seb-cli configure TASK` or review them with `--edit-credentials`.
 
 ## Configure the coding agent
 
@@ -103,9 +103,9 @@ The single-task backend uses `--openrouter` for OpenRouter; the CLI uses
 | `--agent pi` | Pi `provider/model` ID | Selected provider's key and endpoint settings |
 | `--agent NAME --native` | Native Harbor model ID or agent default | Agent-only `AGENT_*` variables and optional `--agent-config PATH` |
 
-Use `search-swe agents` to discover Harbor's registered agents. Antigravity CLI
+Use `seb-cli agents` to discover Harbor's registered agents. Antigravity CLI
 selects its native route unless `--openrouter` is passed.
-`--agent-version VERSION` or `SEARCH_SWE_AGENT_VERSION` overrides the central
+`--agent-version VERSION` or `SEB_AGENT_VERSION` overrides the central
 [harness default](agents.md#harness-versions-and-installation); `default` resets it.
 The five centrally managed CLIs are installed and version-verified during setup,
 with private image-specific caching. Other agents use Harbor's installers;
@@ -157,7 +157,7 @@ selectors. For OpenRouter, use the explicit route above.
 
 ### Pi API-key providers
 
-Find IDs with `search-swe pi-models --provider NAME`, configure that provider's
+Find IDs with `seb-cli pi-models --provider NAME`, configure that provider's
 key/settings, then use `--agent pi --model provider/model` (CLI: `--provider direct`).
 The bundled catalog follows Pi 1.4.0. `--thinking` accepts `off`, `minimal`, `low`,
 `medium`, `high`, `xhigh`, `max` or `default`; the provider applies supported levels.
@@ -207,7 +207,7 @@ Leaving an optional key empty disables that service.
 key and 17 for reasoning-query-rewriting, both excluding
 `qwen/qwen3-reranker-8b`. Follow the [key setup guide](submission-models.md).
 Coding-agent and judge keys use separate model permissions. Before a native
-launch, run `search-swe configure TASK` to check the selected submission keys.
+launch, run `seb-cli configure TASK` to check the selected submission keys.
 
 ## CPU allocation
 
@@ -232,7 +232,7 @@ device meeting the task's requirements:
 
 ```bash
 nvidia-smi --query-gpu=index,uuid,name,memory.used --format=csv
-search-swe run code-embedding-finetuning --gpu-devices 2
+seb-cli run code-embedding-finetuning --gpu-devices 2
 ```
 
 The CLI accepts a pool with `--gpu-devices`; the single-task launcher takes one host
@@ -244,7 +244,7 @@ distinct devices and output directories for concurrent backend runs.
 
 ### Harbor integration
 
-With a 0.3.2 CLI and checkout, runs and regrades use Harbor 0.22.0 or later from
+With a 0.1.0 CLI and checkout, runs and regrades use Harbor 0.22.0 or later from
 the CLI's Python environment. The single-task launcher uses
 `--override-gpus 0` on Harbor 0.22 and 0.23 so each task's Compose reservations
 allocate its GPU. Harbor 0.24 and later support those reservations natively.
@@ -280,7 +280,7 @@ command, then remove images only after mounts are released and results are saved
 ### Quota-backed harness logs
 
 A task can declare `x-search-swe.bounded_agent_logs.finalize` as an absolute argv
-list in its agent Compose file. The Search-SWE Docker adapter uses Harbor's
+list in its agent Compose file. The Search-Engine Bench Docker adapter uses Harbor's
 non-mounted log transport for that environment. During development,
 `/logs/agent` points into the task's quota-backed storage, allowing the selected
 harness to create its own log and session layout.
@@ -311,7 +311,7 @@ runtime permissions.
 
 For backend development/debugging, restore and verify assets with the
 [asset tools](assets.md#commands), then configure credentials with
-`search-swe configure TASK_NAME`. The backend checks asset presence and
+`seb-cli configure TASK_NAME`. The backend checks asset presence and
 size; asset restoration supplies the SHA-256 check.
 
 ```bash
@@ -355,7 +355,7 @@ to override it. Judge configuration remains task-defined.
 | --- | --- |
 | Unexpected task/model/output | Preview with `--dry-run` |
 | Missing or corrupt inputs | Follow [asset verification and repair](assets.md#verification-and-resuming) |
-| Container or GPU startup failure | Run `search-swe doctor`, inspect Docker logs and test GPU access in a container |
+| Container or GPU startup failure | Run `seb-cli doctor`, inspect Docker logs and test GPU access in a container |
 | Missing credentials | Configure the exact variables named in the error |
 | API or scoring failure | Inspect agent and verifier logs separately, including judge health |
 | Retained mounts or containers | Follow the run's storage recovery message or [gateway cleanup](network.md#isolation-and-recovery) |

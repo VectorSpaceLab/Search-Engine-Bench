@@ -6,7 +6,7 @@
       "size_bytes": 1178996736,
       "sha256": "fa8d3a625afd7759dfcf38065110e8398cd85bd732a3f3ff0b9fb16abf6e8dea",
       "source": {
-        "repo_id": "search-swe/Search-SWE",
+        "repo_id": "search-engine-bench/Search-Engine-Bench",
         "repo_type": "dataset",
         "revision": "2a2188f3a9426361da5f10c82a35148269574a92",
         "filename": "tasks/biomedical-graph-retrieval/data/corpus.sqlite"
@@ -17,7 +17,7 @@
       "size_bytes": 4056,
       "sha256": "c4ca5e9a2bfe50db7594ac7b6bcbec25837eb20b028eb752736674bfe9ce01ed",
       "source": {
-        "repo_id": "search-swe/Search-SWE",
+        "repo_id": "search-engine-bench/Search-Engine-Bench",
         "repo_type": "dataset",
         "revision": "234406eb7e304478e48905829fc0d3233f5a9f1f",
         "filename": "tasks/biomedical-graph-retrieval/v0.2.2/data/validation/queries.jsonl"
@@ -28,7 +28,7 @@
       "size_bytes": 628,
       "sha256": "b1c9635f5c4f7449bb09d79fadf44667d6da83c666c3541e45d55f632bc30661",
       "source": {
-        "repo_id": "search-swe/Search-SWE",
+        "repo_id": "search-engine-bench/Search-Engine-Bench",
         "repo_type": "dataset",
         "revision": "234406eb7e304478e48905829fc0d3233f5a9f1f",
         "filename": "tasks/biomedical-graph-retrieval/v0.2.2/data/validation/ground_truth.jsonl"

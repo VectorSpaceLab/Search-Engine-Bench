@@ -6,7 +6,7 @@
       "size_bytes": 9296066,
       "sha256": "97fe08496783f71dc21b060d15245c279e4076cbbf9078886f7fafc2d402d4dc",
       "source": {
-        "repo_id": "search-swe/Search-SWE",
+        "repo_id": "search-engine-bench/Search-Engine-Bench",
         "repo_type": "dataset",
         "revision": "6713b1eb7474e0768e906a0151c76af92f0cfcdd",
         "filename": "tasks/query-encoder-alignment/corpus.jsonl"
@@ -17,7 +17,7 @@
       "size_bytes": 88821888,
       "sha256": "54c2f4a5a83e43d8ab5569f195c7e478a0807c9018e0749a9f62158656c8cd46",
       "source": {
-        "repo_id": "search-swe/Search-SWE",
+        "repo_id": "search-engine-bench/Search-Engine-Bench",
         "repo_type": "dataset",
         "revision": "6713b1eb7474e0768e906a0151c76af92f0cfcdd",
         "filename": "tasks/query-encoder-alignment/doc.npy"
@@ -28,7 +28,7 @@
       "size_bytes": 4780,
       "sha256": "96c59914c9dedc5aec6c735668812f30d472e5c13130e728f50f6dce1a671c96",
       "source": {
-        "repo_id": "search-swe/Search-SWE",
+        "repo_id": "search-engine-bench/Search-Engine-Bench",
         "repo_type": "dataset",
         "revision": "6713b1eb7474e0768e906a0151c76af92f0cfcdd",
         "filename": "tasks/query-encoder-alignment/validation/ground_truth.jsonl"
@@ -39,7 +39,7 @@
       "size_bytes": 118380,
       "sha256": "91ae57597e6f8da4b472ac34d0667996cbac5bb843bed3892d25e060c1198b23",
       "source": {
-        "repo_id": "search-swe/Search-SWE",
+        "repo_id": "search-engine-bench/Search-Engine-Bench",
         "repo_type": "dataset",
         "revision": "6713b1eb7474e0768e906a0151c76af92f0cfcdd",
         "filename": "tasks/query-encoder-alignment/validation/queries.jsonl"

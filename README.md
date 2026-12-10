@@ -1,17 +1,17 @@
 <p align="center">
-  <img src="assets/hero.png" alt="Search-SWE — Benchmark coding agents on building and optimizing search engines">
+  <img src="assets/hero.png" alt="Search-Engine Bench — Benchmark coding agents on building and optimizing search engines">
 </p>
 
 <h1 align="center">
-  Search-SWE
+  Search-Engine Bench
   <br>
   <sub>🔍 Benchmark coding agents on building and optimizing search engines. 🤖</sub>
 </h1>
 
 <p align="center">
-  <a href="https://search-swe.github.io/"><img src="https://img.shields.io/badge/Homepage-Search--SWE-0E9B9B?style=for-the-badge&logo=githubpages&logoColor=white" alt="Search-SWE homepage"></a>
-  <a href="https://search-swe.github.io/tasks.html"><img src="https://img.shields.io/badge/Task_Gallery-Browse-5865F2?style=for-the-badge" alt="Search-SWE task gallery"></a>
-  <a href="https://huggingface.co/datasets/search-swe/Search-SWE"><img src="https://img.shields.io/badge/HuggingFace-Search--SWE-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black" alt="Search-SWE dataset on Hugging Face"></a>
+  <a href="https://search-engine-bench.github.io/"><img src="https://img.shields.io/badge/Homepage-Search--Engine_Bench-0E9B9B?style=for-the-badge&logo=githubpages&logoColor=white" alt="Search-Engine Bench homepage"></a>
+  <a href="https://search-engine-bench.github.io/tasks.html"><img src="https://img.shields.io/badge/Task_Gallery-Browse-5865F2?style=for-the-badge" alt="Search-Engine Bench task gallery"></a>
+  <a href="https://huggingface.co/datasets/search-engine-bench/Search-Engine-Bench"><img src="https://img.shields.io/badge/HuggingFace-Search--Engine_Bench-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black" alt="Search-Engine Bench dataset on Hugging Face"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-lightgrey?style=for-the-badge&logo=apache&logoColor=white" alt="License: Apache 2.0"></a>
 </p>
 
@@ -19,12 +19,12 @@
   <b>English</b> · <a href="README_zh.md">简体中文</a>
 </p>
 
-> *Note: Search-SWE is an ongoing project; tasks, documentation, and results
+> *Note: Search-Engine Bench is an ongoing project; tasks, documentation, and results
 > are still evolving.*
 
 ## 📖 Overview
 
-Search-SWE evaluates whether coding agents can **implement and optimize** real
+Search-Engine Bench evaluates whether coding agents can **implement and optimize** real
 search systems under fixed resource constraints. Tasks span query understanding,
 indexing, retrieval, ranking, and representation learning, with applications
 ranging from document and code search to multimodal retrieval.
@@ -45,8 +45,8 @@ CPU/RAM and optional GPU resources required by your chosen tasks.
 ### Run with the CLI
 
 ```bash
-pip install search-swe
-search-swe run
+pip install search-engine-bench-cli
+seb-cli run
 ```
 
 Follow the prompts to choose a repository location, harness/provider/model,
@@ -56,8 +56,8 @@ assets as needed and saves logs and results under `jobs/evaluations/` in the che
 Before downloading, it shows the task/cache locations and required disk space;
 see the [asset guide](docs/evaluation/assets.md) to choose a cache on another disk.
 
-Use `search-swe info` to check checkout compatibility and see the available task count.
-Use `search-swe update` between batches to get newly contributed tasks.
+Use `seb-cli info` to check checkout compatibility and see the available task count.
+Use `seb-cli update` between batches to get newly contributed tasks.
 
 Submission API keys require fixed [OpenRouter model allowlists](docs/evaluation/submission-models.md):
 **47 models** for the shared key and **17** for `reasoning-query-rewriting`.
@@ -66,19 +66,19 @@ Coding-agent and judge keys use separate model access.
 
 ### Run through your agent
 
-Install [run-searchswe-evaluation](skills/run-searchswe-evaluation/SKILL.md) into
+Install [run-seb-evaluation](skills/run-seb-evaluation/SKILL.md) into
 your coding agent using either installer (Codex shown here):
 
 ```bash
-npx skills add VectorSpaceLab/Search-SWE --skill run-searchswe-evaluation -a codex
+npx skills add VectorSpaceLab/Search-Engine-Bench --skill run-seb-evaluation -a codex
 
 # Or, with GitHub CLI:
-gh skill install VectorSpaceLab/Search-SWE skills/run-searchswe-evaluation --agent codex
+gh skill install VectorSpaceLab/Search-Engine-Bench skills/run-seb-evaluation --agent codex
 ```
 
 Then ask your agent:
 
-> Use run-searchswe-evaluation to run agentic-search with Codex + OpenRouter +
+> Use run-seb-evaluation to run agentic-search with Codex + OpenRouter +
 > openai/gpt-6-luna and max reasoning. Help me configure missing keys locally,
 > monitor the run, and report the results.
 
@@ -95,15 +95,15 @@ Start at the [documentation index](docs/README.md). Common reading paths:
 - **Contribute a task:** [authoring, model feedback and review](docs/contributing/tasks.md).
 
 For task descriptions and results, visit the
-[project website](https://search-swe.github.io/), maintained in a
-[separate repository](https://github.com/search-swe/search-swe.github.io).
+[project website](https://search-engine-bench.github.io/), maintained in a
+[separate repository](https://github.com/search-engine-bench/search-engine-bench.github.io).
 
 ## 🤝 Contributing
 
 Contributions are welcome. For new or substantially revised tasks, start with
 the workflow and skills in [`.agents/`](.agents/AGENTS.md), including
-[`create-searchswe-task`](.agents/skills/create-searchswe-task/SKILL.md) for task authoring
-and [`maintain-searchswe-task`](.agents/skills/maintain-searchswe-task/SKILL.md) for
+[`create-seb-task`](.agents/skills/create-seb-task/SKILL.md) for task authoring
+and [`maintain-seb-task`](.agents/skills/maintain-seb-task/SKILL.md) for
 PR review and publication. See the
 [contribution entry](CONTRIBUTING.md) and [guide](docs/contributing/tasks.md) for validation and PR requirements.
 

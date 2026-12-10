@@ -3,7 +3,7 @@ schema_version = "1.4"
 artifacts = ["/app", "/logs/agent/trajectory.json"]
 
 [task]
-name = "search-swe/chunqiu-temporal-retrieval"
+name = "search-engine-bench/chunqiu-temporal-retrieval"
 version = "1.0.0"
 description = "Retrieve original event records for reign-based dates and time windows in Classical Chinese annals."
 authors = [{ name = "Bingyu" }]

@@ -16,13 +16,13 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
-from search_swe import __version__
-from search_swe.cli import main, parser, configure_run
-from search_swe.configuration import Setting, read_env, save_env, check_config_destination, saved_setting, resolve_setting
-from search_swe.repository import discover, find_repo
-from search_swe.regrade import result_summary
-from search_swe.resources import Pool
-from search_swe.runner import doctor, run_batch, trial_outcome
+from seb_cli import __version__
+from seb_cli.cli import main, parser, configure_run
+from seb_cli.configuration import Setting, read_env, save_env, check_config_destination, saved_setting, resolve_setting
+from seb_cli.repository import discover, find_repo
+from seb_cli.regrade import result_summary
+from seb_cli.resources import Pool
+from seb_cli.runner import doctor, run_batch, trial_outcome
 
 
 class CliTests(unittest.TestCase):
@@ -30,7 +30,7 @@ class CliTests(unittest.TestCase):
         (self.root / "scripts/evaluation/native_agents.py").touch()
         task = self.root / "tasks/first-search/task.toml"
         task.write_text('artifacts=["/logs/agent/trajectory.json"]\n' + task.read_text())
-        with patch("search_swe.runner.asset_plan", side_effect=AssertionError("assets prepared")), \
+        with patch("seb_cli.runner.asset_plan", side_effect=AssertionError("assets prepared")), \
                 redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()) as error:
             self.assertEqual(main(["run", "first-search", "--repo", str(self.root), "--agent", "aider",
                                    "--provider", "native", "--model", "openai/gpt-4o", "--yes"]), 1)
@@ -39,29 +39,29 @@ class CliTests(unittest.TestCase):
 
     def test_incompatible_checkout_fails_before_prompts_or_writes(self):
         for version in ("0.2.2", "0.4.0"):
-            (self.root / "pyproject.toml").write_text(f'[project]\nname="search-swe"\nversion="{version}"\n')
-            with patch("search_swe.wizard.select_setting", side_effect=AssertionError("prompted")), \
+            (self.root / "pyproject.toml").write_text(f'[project]\nname="search-engine-bench-cli"\nversion="{version}"\n')
+            with patch("seb_cli.wizard.select_setting", side_effect=AssertionError("prompted")), \
                     redirect_stderr(io.StringIO()) as error:
                 self.assertEqual(main(["configure", "--repo", str(self.root), "--agent", "pi",
                                        "--provider", "direct", "--model", "google/gemini-2.5-flash", "--yes"]), 1)
-            self.assertIn("needs a 0.3.x checkout", error.getvalue())
+            self.assertIn("needs a 0.1.x checkout", error.getvalue())
             self.assertFalse((self.root / ".env").exists())
 
     def test_incompatible_checkout_harbor_requirement_reports_update(self):
-        from search_swe.repository import check_compatibility
+        from seb_cli.repository import check_compatibility
         (self.root / "pyproject.toml").write_text(
-            '[project]\nname="search-swe"\nversion="0.3.1"\ndependencies=["harbor<0.22"]\n')
-        with self.assertRaisesRegex(ValueError, "search-swe update"):
+            '[project]\nname="search-engine-bench-cli"\nversion="0.1.1"\ndependencies=["harbor<0.22"]\n')
+        with self.assertRaisesRegex(ValueError, "seb-cli update"):
             check_compatibility(self.root)
 
     def test_compatible_patch_checkout_is_accepted(self):
-        from search_swe.repository import check_compatibility
-        (self.root / "pyproject.toml").write_text('[project]\nname="search-swe"\nversion="0.3.1"\n')
+        from seb_cli.repository import check_compatibility
+        (self.root / "pyproject.toml").write_text('[project]\nname="search-engine-bench-cli"\nversion="0.1.1"\n')
         check_compatibility(self.root)
 
     def test_agy_openrouter_requires_a_checkout_with_the_bridge(self):
-        (self.root / "pyproject.toml").write_text('[project]\nname="search-swe"\nversion="0.3.0"\n')
-        with patch("search_swe.runner.asset_plan", side_effect=AssertionError("assets prepared")), \
+        (self.root / "pyproject.toml").write_text('[project]\nname="search-engine-bench-cli"\nversion="0.1.0"\n')
+        with patch("seb_cli.runner.asset_plan", side_effect=AssertionError("assets prepared")), \
                 redirect_stderr(io.StringIO()) as error:
             self.assertEqual(main(["run", "first-search", "--repo", str(self.root), "--agent", "antigravity-cli",
                                    "--provider", "openrouter", "--model", "google/gemini-4-argon", "--yes"]), 1)
@@ -69,8 +69,8 @@ class CliTests(unittest.TestCase):
         self.assertFalse((self.root / ".env").exists())
 
     def test_new_pi_model_is_checked_before_credentials_and_backend_preflight(self):
-        with patch("search_swe.model_catalog.load_models", return_value=({}, "unavailable")) as catalog, \
-                patch("search_swe.cli.runner.preflight", side_effect=AssertionError("late check")), \
+        with patch("seb_cli.model_catalog.load_models", return_value=({}, "unavailable")) as catalog, \
+                patch("seb_cli.cli.runner.preflight", side_effect=AssertionError("late check")), \
                 redirect_stderr(io.StringIO()) as error:
             self.assertEqual(main(["configure", "--repo", str(self.root), "--agent", "pi", "--provider", "openrouter",
                                    "--model", "vendor/new-model", "--offline", "--yes"]), 1)
@@ -82,16 +82,16 @@ class CliTests(unittest.TestCase):
         plan = {"task_bytes": 100, "task_additional_bytes": 100, "cache_path": "/fixture/cache",
                 "cache_additional_bytes": 100, "filesystems": [{"paths": ["/fixture"],
                 "free_bytes": 150, "additional_bytes": 200}]}
-        with patch("search_swe.runner.asset_plan", return_value=plan), \
-                patch("search_swe.cli.verify_submission_keys", side_effect=AssertionError("probe")), \
-                patch("search_swe.runner.run_batch", side_effect=AssertionError("download")), \
+        with patch("seb_cli.runner.asset_plan", return_value=plan), \
+                patch("seb_cli.cli.verify_submission_keys", side_effect=AssertionError("probe")), \
+                patch("seb_cli.runner.run_batch", side_effect=AssertionError("download")), \
                 redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()) as error:
             self.assertEqual(main(["run", "first-search", "--repo", str(self.root), "--yes"]), 1)
         self.assertIn("Insufficient asset storage", error.getvalue())
 
     def test_explicit_pi_model_refresh_is_honored_in_interactive_mode(self):
         with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()), \
-                patch("search_swe.model_catalog.load_models", return_value=({}, "unavailable")) as catalog, \
+                patch("seb_cli.model_catalog.load_models", return_value=({}, "unavailable")) as catalog, \
                 patch("sys.stdin.isatty", return_value=True), patch("sys.stdout.isatty", return_value=True):
             self.assertEqual(main(["configure", "--repo", str(self.root), "--agent", "pi", "--provider", "openrouter",
                                    "--model", "vendor/new-model", "--reasoning-effort", "default", "--refresh-models"]), 1)
@@ -101,7 +101,7 @@ class CliTests(unittest.TestCase):
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name)
-        (self.root / "pyproject.toml").write_text(f'[project]\nname="search-swe"\nversion="{__version__}"\n')
+        (self.root / "pyproject.toml").write_text(f'[project]\nname="search-engine-bench-cli"\nversion="{__version__}"\n')
         (self.root / "scripts/evaluation").mkdir(parents=True)
         (self.root / "scripts/assets").mkdir()
         (self.root / "scripts/evaluation/run_task.py").touch()
@@ -182,14 +182,14 @@ class CliTests(unittest.TestCase):
         info = subprocess.CompletedProcess([], 0, json.dumps({
             "OSType": "linux", "KernelVersion": platform.release()}))
         env = {"DOCKER_HOST": "tcp://remote:2375"}
-        with patch("search_swe.runner.shutil.which", return_value="fixture"), \
-                patch("search_swe.runner.subprocess.run", return_value=local) as run:
+        with patch("seb_cli.runner.shutil.which", return_value="fixture"), \
+                patch("seb_cli.runner.subprocess.run", return_value=local) as run:
             with self.assertRaisesRegex(ValueError, "local Unix-socket"):
                 doctor(self.root, env=env)
             self.assertEqual(run.call_args.kwargs["env"], env)
         env["DOCKER_CONTEXT"] = "local-context"
-        with patch("search_swe.runner.shutil.which", return_value="fixture"), \
-                patch("search_swe.runner.subprocess.run", side_effect=[local, info, local]) as run:
+        with patch("seb_cli.runner.shutil.which", return_value="fixture"), \
+                patch("seb_cli.runner.subprocess.run", side_effect=[local, info, local]) as run:
             doctor(self.root, env=env)
             self.assertTrue(all(call.kwargs["env"] == env for call in run.call_args_list))
 
@@ -332,7 +332,7 @@ class CliTests(unittest.TestCase):
                 launcher = self.root / "scripts/evaluation/run_task.py"
                 with launcher.open("a") as script:
                     script.write(
-                        'result["task_name"]="search-swe/scientific-paper-qa"\n'
+                        'result["task_name"]="search-engine-bench/scientific-paper-qa"\n'
                         '(trial/"result.json").write_text(json.dumps(result))\n'
                         'evaluation=trial/"verifier/scientific-paper-qa-eval"\n'
                         'evaluation.mkdir(parents=True)\n'
@@ -423,7 +423,7 @@ class CliTests(unittest.TestCase):
                 self.fake_launcher()
                 with (self.root / "scripts/evaluation/run_task.py").open("a") as script:
                     script.write(
-                        f'result["task_name"]="search-swe/{task}"\n'
+                        f'result["task_name"]="search-engine-bench/{task}"\n'
                         '(trial/"result.json").write_text(json.dumps(result))\n'
                         '(trial/"verifier").mkdir()\n'
                     )
@@ -452,7 +452,7 @@ class CliTests(unittest.TestCase):
         verifier = trial / "verifier"
         verifier.mkdir(parents=True)
         result = self.harbor_result()
-        result["task_name"] = "search-swe/multilingual-vector-postprocessing"
+        result["task_name"] = "search-engine-bench/multilingual-vector-postprocessing"
         (trial / "result.json").write_text(json.dumps(result))
         prefix = ("ContractViolation: Invalid frozen submission: Collected artifact restoration failed: "
                   "Invalid frozen submission: ")
@@ -498,7 +498,7 @@ class CliTests(unittest.TestCase):
         )
         output = self.root / "batch"
         pool = Pool({0, 1}, 8192, [])
-        with patch("search_swe.runner.backend", return_value=storage), redirect_stdout(io.StringIO()), \
+        with patch("seb_cli.runner.backend", return_value=storage), redirect_stdout(io.StringIO()), \
                 self.assertRaisesRegex(RuntimeError, "batch stopped before reusing"):
             run_batch(self.root, self.tasks[:2], Setting(), dict(os.environ), pool, 1, output)
         report = json.loads((output / "run.json").read_text())
@@ -530,10 +530,10 @@ class CliTests(unittest.TestCase):
             updates["AGENT_OPENROUTER_API_KEY"] = env["AGENT_OPENROUTER_API_KEY"] = "fixture-entered-secret"
         with redirect_stdout(io.StringIO()) as output, \
                 patch.dict(os.environ, {}, clear=True), patch("sys.stdin.isatty", return_value=True), \
-                patch("sys.stdout.isatty", return_value=True), patch("search_swe.wizard.select_setting", return_value=Setting()), \
-                patch("search_swe.wizard.configure_agent", side_effect=enter), \
-                patch("search_swe.wizard.configure_task_services"), patch("search_swe.wizard.concurrency", return_value=1), \
-                patch("search_swe.wizard.ask", return_value=False), patch("search_swe.runner.preflight"):
+                patch("sys.stdout.isatty", return_value=True), patch("seb_cli.wizard.select_setting", return_value=Setting()), \
+                patch("seb_cli.wizard.configure_agent", side_effect=enter), \
+                patch("seb_cli.wizard.configure_task_services"), patch("seb_cli.wizard.concurrency", return_value=1), \
+                patch("seb_cli.wizard.ask", return_value=False), patch("seb_cli.runner.preflight"):
             self.assertEqual(configure_run(args, self.root), 0)
         self.assertEqual(path.read_text(), "# original\n")
         self.assertNotIn("fixture-entered-secret", output.getvalue())
@@ -567,13 +567,13 @@ class CliTests(unittest.TestCase):
 
     def test_configure_can_save_model_only_without_host_checks_or_launch(self):
         path = self.root / ".env"
-        path.write_text("AGENT_OPENROUTER_API_KEY=fixture-secret\nSEARCH_SWE_CONCURRENCY=4\n")
+        path.write_text("AGENT_OPENROUTER_API_KEY=fixture-secret\nSEB_CONCURRENCY=4\n")
         args = parser().parse_args(["configure", "--model", "vendor/new", "--yes"])
         with patch.dict(os.environ, {}, clear=True), redirect_stdout(io.StringIO()) as output, \
-                patch("search_swe.runner.doctor") as host, patch("search_swe.runner.run_batch") as launch:
+                patch("seb_cli.runner.doctor") as host, patch("seb_cli.runner.run_batch") as launch:
             self.assertEqual(configure_run(args, self.root), 0)
         values = read_env(path)
-        self.assertEqual(values["SEARCH_SWE_CONCURRENCY"], "4")
+        self.assertEqual(values["SEB_CONCURRENCY"], "4")
         self.assertEqual(values["AGENT_REASONING_EFFORT"], "default")
         self.assertEqual(values["AGENT_OPENROUTER_API_KEY"], "fixture-secret")
         self.assertNotIn("fixture-secret", output.getvalue())
@@ -584,29 +584,29 @@ class CliTests(unittest.TestCase):
     def test_configure_dry_run_never_invokes_backend_or_writes(self):
         args = parser().parse_args(["configure", "first-search", "--dry-run"])
         with patch.dict(os.environ, {}, clear=True), redirect_stdout(io.StringIO()), \
-                patch("search_swe.cli.subprocess.run") as backend:
+                patch("seb_cli.cli.subprocess.run") as backend:
             self.assertEqual(configure_run(args, self.root), 0)
         backend.assert_not_called()
         self.assertFalse((self.root / ".env").exists())
 
     def test_unknown_task_fails_before_interactive_credentials(self):
         args = parser().parse_args(["configure", "misspelled-search"])
-        with patch("search_swe.wizard.select_setting") as choose, \
+        with patch("seb_cli.wizard.select_setting") as choose, \
                 self.assertRaisesRegex(ValueError, "Unknown task"):
             configure_run(args, self.root)
         choose.assert_not_called()
 
     def test_existing_output_fails_before_credentials_or_assets(self):
         args = parser().parse_args(["run", "first-search", "--output", str(self.root)])
-        with patch("search_swe.wizard.select_setting") as choose, \
+        with patch("seb_cli.wizard.select_setting") as choose, \
                 self.assertRaisesRegex(ValueError, "Output directory already exists"):
             configure_run(args, self.root)
         choose.assert_not_called()
 
     def test_wizard_reuses_saved_concurrency_and_configures_optional_tasks(self):
-        from search_swe import wizard
+        from seb_cli import wizard
         path = self.root / ".env"
-        path.write_text("AGENT_OPENROUTER_API_KEY=fixture\nSEARCH_SWE_CONCURRENCY=4\n")
+        path.write_text("AGENT_OPENROUTER_API_KEY=fixture\nSEB_CONCURRENCY=4\n")
         args = parser().parse_args(["configure"])
         with redirect_stdout(io.StringIO()), patch.dict(os.environ, {}, clear=True), \
                 patch("sys.stdin.isatty", return_value=True), patch("sys.stdout.isatty", return_value=True), \
@@ -616,7 +616,7 @@ class CliTests(unittest.TestCase):
             self.assertEqual(configure_run(args, self.root), 0)
         self.assertFalse(tasks.call_args.kwargs["required"])
         concurrency.assert_called_once_with(None, default=4)
-        self.assertEqual(read_env(path)["SEARCH_SWE_CONCURRENCY"], "4")
+        self.assertEqual(read_env(path)["SEB_CONCURRENCY"], "4")
         with patch.object(wizard, "ask", side_effect=["Parallel", "4"]), \
                 patch.object(wizard.questionary, "select") as select, patch.object(wizard.questionary, "text") as text:
             self.assertEqual(wizard.concurrency(None, default=4), 4)
@@ -624,7 +624,7 @@ class CliTests(unittest.TestCase):
         self.assertEqual(text.call_args.kwargs["default"], "4")
 
     def test_task_filter_can_retry_and_configuration_can_skip_tasks(self):
-        from search_swe import wizard
+        from seb_cli import wizard
         catalog = discover(self.root)
         with patch.object(wizard, "ask", side_effect=["no-match", "first", ["first-search"]]), \
                 redirect_stdout(io.StringIO()) as output:
@@ -643,7 +643,7 @@ class CliTests(unittest.TestCase):
         path = self.root / "custom.env"
         path.write_text("DOCKER_HOST=unix:///custom.sock\nDOCKER_CONTEXT=from-file\n")
         with patch.dict(os.environ, {"DOCKER_CONTEXT": "from-shell"}, clear=True), \
-                patch("search_swe.runner.doctor", return_value={}) as check, redirect_stdout(io.StringIO()):
+                patch("seb_cli.runner.doctor", return_value={}) as check, redirect_stdout(io.StringIO()):
             self.assertEqual(main(["doctor", "--repo", str(self.root), "--env-file", str(path)]), 0)
         self.assertEqual(check.call_args.kwargs["env"]["DOCKER_HOST"], "unix:///custom.sock")
         self.assertEqual(check.call_args.kwargs["env"]["DOCKER_CONTEXT"], "from-shell")
@@ -652,14 +652,14 @@ class CliTests(unittest.TestCase):
         context = subprocess.CompletedProcess([], 0, json.dumps([
             {"Endpoints": {"docker": {"Host": "unix:///var/run/docker.sock"}}}]))
         failure = subprocess.CalledProcessError(1, ["docker", "info"], stderr="fixture-private-value")
-        with patch("search_swe.runner.shutil.which", return_value="fixture"), \
-                patch("search_swe.runner.subprocess.run", side_effect=[context, failure]):
+        with patch("seb_cli.runner.shutil.which", return_value="fixture"), \
+                patch("seb_cli.runner.subprocess.run", side_effect=[context, failure]):
             with self.assertRaisesRegex(ValueError, "socket permissions") as error:
                 doctor(self.root, env={})
         self.assertNotIn("fixture-private-value", str(error.exception))
 
     def test_repo_option_without_subcommand_starts_run(self):
-        with patch("search_swe.cli.configure_run", return_value=0) as run:
+        with patch("seb_cli.cli.configure_run", return_value=0) as run:
             self.assertEqual(main(["--repo", str(self.root)]), 0)
         self.assertEqual(run.call_args.args[0].command, "run")
 

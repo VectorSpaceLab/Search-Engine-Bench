@@ -1,7 +1,7 @@
 schema_version = "1.4"
 artifacts = ["/app", "/logs/agent/trajectory.json"]
 [task]
-name = "search-swe/same-place-image-search"
+name = "search-engine-bench/same-place-image-search"
 version = "1.0.0"
 description = "Build image search for photographs of the same physical place across viewpoints."
 authors = [{ name = "Haoran Jin" }]

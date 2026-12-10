@@ -36,7 +36,7 @@ The [pinned SQuTR dataset card](https://huggingface.co/datasets/SLLMCommunity/SQ
 | Repository | Type | Immutable revision | Files |
 | --- | --- | --- | ---: |
 | intfloat/multilingual-e5-small | model | 614241f622f53c4eeff9890bdc4f31cfecc418b3 | 8 |
-| search-swe/Search-SWE | dataset | dc952fbffa3c3325db82cc07d7727a7ed868f78e | 8 |
+| search-engine-bench/Search-Engine-Bench | dataset | dc952fbffa3c3325db82cc07d7727a7ed868f78e | 8 |
 
 The manifest records exact task-relative paths and asset bytes. Source pins do
 not change the corpus, examples, labels or model weights. Original upstream

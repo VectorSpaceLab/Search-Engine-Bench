@@ -49,8 +49,8 @@ def check_release(repo, hf_data=None, verify_data=False, allow_unpublished=False
             config = tomllib.loads((task / "task.toml").read_text())
             if not TASK_NAME_RE.fullmatch(task.name):
                 errors.append(f"Invalid task name: {task.name}; use at most five lowercase hyphen-separated words without a task- prefix")
-            if config.get("task", {}).get("name") != f"search-swe/{task.name}":
-                errors.append(f"{task.name}: expected task name search-swe/{task.name}")
+            if config.get("task", {}).get("name") != f"search-engine-bench/{task.name}":
+                errors.append(f"{task.name}: expected task name search-engine-bench/{task.name}")
             if "task_type" in config.get("metadata", {}):
                 errors.append(f"{task.name}: unsupported metadata field: task_type; describe the task through its objective and keywords")
             if not config.get("task", {}).get("version"):
@@ -66,14 +66,14 @@ def check_release(repo, hf_data=None, verify_data=False, allow_unpublished=False
                     continue
                 if not re.fullmatch(r"[0-9a-f]{40}", source.get("revision") or ""):
                     if (allow_unpublished and hf_data is not None and source.get("revision") is None
-                            and source.get("repo_type") == "dataset" and source.get("repo_id") == "search-swe/Search-SWE"):
+                            and source.get("repo_type") == "dataset" and source.get("repo_id") == "search-engine-bench/Search-Engine-Bench"):
                         pending_tasks.add(task.name)
                     else:
                         errors.append(f"{task.name}/{entry['path']}: source revision is not an immutable commit")
                 if not source.get("repo_id") or source.get("repo_type") not in ("dataset", "model"):
                     errors.append(f"{task.name}/{entry['path']}: invalid source repository")
                 relative_path(source["filename"])
-                if source.get("repo_type") == "dataset" and source.get("repo_id") == "search-swe/Search-SWE":
+                if source.get("repo_type") == "dataset" and source.get("repo_id") == "search-engine-bench/Search-Engine-Bench":
                     name = source["filename"]
                     if name in dataset_files and dataset_files[name] != (entry["size_bytes"], entry["sha256"]):
                         errors.append(f"Conflicting asset references: {name}")

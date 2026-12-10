@@ -17,8 +17,8 @@ from scripts.evaluation.bounded_logs import FinalizeBoundedLogs
 
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
-from search_swe import pi_models
-from search_swe.harbor_compat import HARBOR_VERSION, ResolvedModelConnection
+from seb_cli import pi_models
+from seb_cli.harbor_compat import HARBOR_VERSION, ResolvedModelConnection
 
 
 class ManagedCodex(FinalizeBoundedLogs, ScopedHarborAuth, ManagedHarness, Codex):

@@ -1,8 +1,8 @@
-# Contributing to Search-SWE
+# Contributing to Search-Engine Bench
 
 Start with the [contribution guide](docs/contributing/tasks.md) for task design,
 input preparation, model validation, and PR submission. For agent-assisted
-authoring, use the [create-searchswe-task skill](.agents/skills/create-searchswe-task/SKILL.md).
+authoring, use the [create-seb-task skill](.agents/skills/create-seb-task/SKILL.md).
 
 New tasks belong at `tasks/<task-name>`. Choose a descriptive name of
 at most five lowercase, hyphen-separated words, such as `example-search`.

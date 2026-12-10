@@ -1,11 +1,11 @@
 # Repository tools
 
-Use [`search-swe run`](../docs/evaluation/quickstart.md) to configure and run
+Use [`seb-cli run`](../docs/evaluation/quickstart.md) to configure and run
 evaluations. The CLI calls the checkout tools below for asset preparation and
 execution. Contributors and maintainers can also use them directly.
 
 Run the examples from the repository root in the Python environment containing
-Search-SWE. Python entry points also accept an absolute script path from another
+Search-Engine Bench. Python entry points also accept an absolute script path from another
 working directory, or `python -m scripts.<group>.<module>` from the checkout.
 
 ## Tool groups
@@ -34,11 +34,11 @@ python scripts/evaluation/run_task.py --task example-search \
 
 Use each command's `--help` for its options. The [contribution guide](../docs/contributing/tasks.md)
 covers task validation and model feedback. HF staging is documented in the
-[maintainer asset publication workflow](../.agents/skills/maintain-searchswe-task/references/publication.md);
+[maintainer asset publication workflow](../.agents/skills/maintain-seb-task/references/publication.md);
 gateway builds and Docker checks are in the [egress guide](../environments/egress/README.md).
 
 Harness defaults and installation recipes live in
-[`src/search_swe/data/harnesses.toml`](../src/search_swe/data/harnesses.toml).
+[`src/seb_cli/data/harnesses.toml`](../src/seb_cli/data/harnesses.toml).
 `evaluation/harness_install.py` installs and verifies managed CLIs using a private,
 image-specific cache; `evaluation/harness_versions.py` exposes defaults to helpers.
 See [harness versions](../docs/evaluation/agents.md#harness-versions-and-installation)
@@ -53,11 +53,11 @@ Skill-local tests remain bundled with their skills.
 When changing a tool path or import, update its CLI caller, Harbor import strings,
 CI, tests, docs and skill references together. Keep the package and checkout's
 version contract aligned; checkout tools are provided by the repository, while
-`src/search_swe/` supplies the installed CLI.
+`src/seb_cli/` supplies the installed CLI.
 
 ### Update the Pi catalog
 
-Update `[agents.pi].version` in `src/search_swe/data/harnesses.toml`,
+Update `[agents.pi].version` in `src/seb_cli/data/harnesses.toml`,
 then regenerate the catalog from the matching installed package:
 
 ```bash
@@ -65,5 +65,5 @@ node scripts/evaluation/update_pi_catalog.mjs /path/to/@earendil-works/pi-ai
 ```
 
 The script verifies the package version and reads public model metadata. Review
-`src/search_swe/data/pi-models.json` and update the counts in the
+`src/seb_cli/data/pi-models.json` and update the counts in the
 [provider guide](../docs/evaluation/agents.md) together.

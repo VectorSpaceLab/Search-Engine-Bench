@@ -6,10 +6,10 @@ artifacts = [
 ]
 
 [task]
-name = "search-swe/reasoning-query-rewriting"
+name = "search-engine-bench/reasoning-query-rewriting"
 version = "1.0.0"
 description = "Build a reasoning-assisted semantic retrieval system over Bright biology short documents."
-authors = [{ name = "Search-SWE" }]
+authors = [{ name = "Search-Engine Bench" }]
 keywords = ["information-retrieval", "search", "biology", "BM25", "query-rewriting", "semantic-retrieval"]
 
 [metadata]

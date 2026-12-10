@@ -6,10 +6,10 @@ artifacts = [
 ]
 
 [task]
-name = "search-swe/long-pdf-evidence"
+name = "search-engine-bench/long-pdf-evidence"
 version = "1.0.0"
 description = "Retrieve original sentences that completely support concise questions about a long novel."
-authors = [{ name = "Search-SWE" }, { name = "Bingyu" }]
+authors = [{ name = "Search-Engine Bench" }, { name = "Bingyu" }]
 keywords = ["information-retrieval", "search", "evidence locator"]
 
 [metadata]

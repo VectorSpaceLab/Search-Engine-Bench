@@ -1,4 +1,4 @@
-FROM docker.io/hanhainebula/search-swe-base:gpu-cu13.0-py3.12-1.0.0
+FROM docker.io/hanhainebula/search-engine-bench-base:gpu-cu13.0-py3.12-1.0.0
 
 # Isolate the supplied model's Transformers 4 runtime from the shared image.
 RUN /opt/conda/bin/python -m venv --system-site-packages /opt/stella \

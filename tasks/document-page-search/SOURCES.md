@@ -41,7 +41,7 @@ The eight pinned ViDoRe V3 dataset cards above declare CC BY 4.0 for generated a
 
 | Repository | Type | Immutable revision | Files |
 | --- | --- | --- | ---: |
-| search-swe/Search-SWE | dataset | a0414ded2b84d92e9968c679401574de9a8ed130 | 19,255 |
+| search-engine-bench/Search-Engine-Bench | dataset | a0414ded2b84d92e9968c679401574de9a8ed130 | 19,255 |
 | vidore/colqwen2.5-base | model | 92908120384b7a2110c5beda3ab29cbdb2c08e49 | 14 |
 | vidore/colqwen2.5-v0.2 | model | dcbe8d9cede518bce830488364ba0e40c873645b | 13 |
 

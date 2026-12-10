@@ -5,8 +5,8 @@ import yaml
 
 
 REPO = Path(__file__).resolve().parents[2]
-CPU_IMAGE = "docker.io/hanhainebula/search-swe-base:cpu-py3.12-1.0.0"
-GPU_IMAGE = "docker.io/hanhainebula/search-swe-base:gpu-cu13.0-py3.12-1.0.0"
+CPU_IMAGE = "docker.io/hanhainebula/search-engine-bench-base:cpu-py3.12-1.0.0"
+GPU_IMAGE = "docker.io/hanhainebula/search-engine-bench-base:gpu-cu13.0-py3.12-1.0.0"
 
 
 class TaskImages(unittest.TestCase):

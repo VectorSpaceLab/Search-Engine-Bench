@@ -3,7 +3,7 @@
 from pathlib import Path
 import tomllib
 
-_REGISTRY = tomllib.loads((Path(__file__).resolve().parents[2] / "src/search_swe/data/harnesses.toml").read_text())
+_REGISTRY = tomllib.loads((Path(__file__).resolve().parents[2] / "src/seb_cli/data/harnesses.toml").read_text())
 CODEX_VERSION = _REGISTRY["agents"]["codex"]["version"]
 CLAUDE_CODE_VERSION = _REGISTRY["agents"]["claude-code"]["version"]
 PI_VERSION = _REGISTRY["agents"]["pi"]["version"]

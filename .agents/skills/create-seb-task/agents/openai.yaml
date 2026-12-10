@@ -1,0 +1,4 @@
+interface:
+  display_name: "Contribute Search-Engine Bench Task"
+  short_description: "Create and validate tasks directly under tasks/"
+  default_prompt: "Use $create-seb-task to build and locally validate a task at tasks/<task-name>, then prepare an authorized PR handoff."

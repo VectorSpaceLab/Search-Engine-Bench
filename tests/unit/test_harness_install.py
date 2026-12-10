@@ -10,9 +10,9 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import AsyncMock, patch
 
-from search_swe import harnesses
-from search_swe.configuration import Setting, resolve_setting, saved_setting
-from search_swe.cli import parser
+from seb_cli import harnesses
+from seb_cli.configuration import Setting, resolve_setting, saved_setting
+from seb_cli.cli import parser
 from scripts.evaluation import harness_install as manager
 
 
@@ -27,7 +27,7 @@ class HarnessSelection(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Harbor helper"):
             harnesses.resolve_version("nop", "1.2.3")
         with tempfile.TemporaryDirectory() as directory:
-            source = Path(directory) / 'src/search_swe/data/harnesses.toml'
+            source = Path(directory) / 'src/seb_cli/data/harnesses.toml'
             source.parent.mkdir(parents=True)
             source.write_text('schema_version=1\n[agents.codex]\nversion="9.8.7"\n[verifier]\ncodex_version="0.164.0"\n')
             self.assertEqual(harnesses.resolve_version("codex", root=directory), "9.8.7")
@@ -52,7 +52,7 @@ class HarnessSelection(unittest.TestCase):
         changed = resolve_setting(current, parser().parse_args(["configure", "--agent", "pi"]))
         self.assertIsNone(changed.agent_version)
         # Omitting an override remains a live registry default when saved.
-        self.assertEqual(Setting().values()["SEARCH_SWE_AGENT_VERSION"], "")
+        self.assertEqual(Setting().values()["SEB_AGENT_VERSION"], "")
 
     def test_actual_version_output_is_strict(self):
         for output in ("codex-cli 0.164.0", "WARNING: harmless\ncodex-cli 0.164.0\n",
@@ -83,7 +83,7 @@ class HarnessCache(unittest.IsolatedAsyncioTestCase):
         self.calls = []
         self.users = []
         self.output = "codex-cli 0.164.0\n"
-        self.cache = patch.dict(os.environ, {"SEARCH_SWE_HARNESS_CACHE": str(self.root / "cache")})
+        self.cache = patch.dict(os.environ, {"SEB_HARNESS_CACHE": str(self.root / "cache")})
         self.cache.start()
         self.addCleanup(self.cache.stop)
         self.image = patch.object(manager, "image_identity", AsyncMock(return_value="sha256:" + "a" * 64))

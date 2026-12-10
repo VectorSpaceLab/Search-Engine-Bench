@@ -24,7 +24,7 @@ its own `JINA_API_KEY`.
 2. In OpenRouter **Guardrails**, create the exact **Allowed Models** list below,
    save it, and assign it to the matching key under **API Keys**. An empty list
    allows all models. Check the effective restrictions after assignment.
-3. Enter the key with `search-swe configure TASK`, or set its host variable in
+3. Enter the key with `seb-cli configure TASK`, or set its host variable in
    your ignored `.env`. Use `--edit-credentials` to replace an existing key.
 
 Assign guardrails directly to submission keys so coding-agent and judge keys
@@ -51,15 +51,15 @@ makes no requests. See OpenRouter's [error reference](https://openrouter.ai/docs
 
 The probes sample generation models; they cannot certify every model or the
 embedding/rerank endpoints. Assigning the full exact profile remains required.
-Native-launcher users should run `search-swe configure TASK` to check keys first.
+Native-launcher users should run `seb-cli configure TASK` to check keys first.
 The CLI gate is a local configuration check.
 
 ## View or export a profile
 
 ```bash
-search-swe submission-models
-search-swe submission-models --profile reasoning-query-rewriting
-search-swe submission-models --profile shared --json
+seb-cli submission-models
+seb-cli submission-models --profile reasoning-query-rewriting
+seb-cli submission-models --profile shared --json
 ```
 
 These commands work offline without a checkout or credentials. `--json` exports
@@ -166,4 +166,4 @@ IDs were checked on **2026-11-01** against OpenRouter's
 [rerank listings](https://openrouter.ai/collections/rerank-models), including the
 individual model pages above. Availability remains provider-dependent.
 The CLI's fixed profiles live in
-[`submission_models.py`](../../src/search_swe/submission_models.py).
+[`submission_models.py`](../../src/seb_cli/submission_models.py).
