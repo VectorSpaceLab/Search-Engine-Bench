@@ -12,7 +12,7 @@
   <a href="https://arxiv.org/abs/2612.16984"><img src="https://img.shields.io/badge/arXiv-2612.16984-B31B1B?style=for-the-badge&logo=arxiv&logoColor=white" alt="arXiv:2612.16984"></a>
   <a href="https://search-engine-bench.github.io/"><img src="https://img.shields.io/badge/Project-Website-0E9B9B?style=for-the-badge&logo=githubpages&logoColor=white" alt="Search-Engine Bench 项目主页"></a>
   <a href="https://search-engine-bench.github.io/leaderboard/"><img src="https://img.shields.io/badge/Leaderboard-Results-EA580C?style=for-the-badge" alt="Search-Engine Bench 排行榜"></a>
-  <a href="https://search-engine-bench.github.io/tasks.html"><img src="https://img.shields.io/badge/Task_Gallery-Browse-5865F2?style=for-the-badge" alt="Search-Engine Bench 任务展示"></a>
+  <a href="https://search-engine-bench.github.io/tasks.html"><img src="https://img.shields.io/badge/Tasks-Browse-5865F2?style=for-the-badge" alt="Search-Engine Bench 任务列表"></a>
   <a href="https://huggingface.co/datasets/search-engine-bench/Search-Engine-Bench"><img src="https://img.shields.io/badge/HuggingFace-Data-FFD21E?style=for-the-badge&logo=huggingface&logoColor=FFD21E" alt="Hugging Face 上的 Search-Engine Bench 数据集"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-lightgrey?style=for-the-badge&logo=apache&logoColor=white" alt="许可证：Apache 2.0"></a>
   <a href="#contributing"><img src="https://img.shields.io/badge/Contributing-Guide-5865F2?style=for-the-badge" alt="参与贡献指南"></a>
