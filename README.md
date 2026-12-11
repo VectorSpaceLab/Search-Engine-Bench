@@ -9,11 +9,14 @@
 </h1>
 
 <p align="center">
+  <a href="https://arxiv.org/abs/2612.16984"><img src="https://img.shields.io/badge/arXiv-2612.16984-B31B1B?style=for-the-badge&logo=arxiv&logoColor=white" alt="arXiv:2612.16984"></a>
   <a href="https://search-engine-bench.github.io/"><img src="https://img.shields.io/badge/Homepage-Search--Engine_Bench-0E9B9B?style=for-the-badge&logo=githubpages&logoColor=white" alt="Search-Engine Bench homepage"></a>
   <a href="https://search-engine-bench.github.io/tasks.html"><img src="https://img.shields.io/badge/Task_Gallery-Browse-5865F2?style=for-the-badge" alt="Search-Engine Bench task gallery"></a>
   <a href="https://huggingface.co/datasets/search-engine-bench/Search-Engine-Bench"><img src="https://img.shields.io/badge/HuggingFace-Search--Engine_Bench-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black" alt="Search-Engine Bench dataset on Hugging Face"></a>
   <a href="https://pypi.org/project/search-engine-bench-cli/"><img src="https://img.shields.io/badge/CLI-0.1.0-3776AB?style=for-the-badge&logo=pypi&logoColor=white" alt="Search-Engine Bench CLI 0.1.0 on PyPI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-lightgrey?style=for-the-badge&logo=apache&logoColor=white" alt="License: Apache 2.0"></a>
+  <a href="#contributing"><img src="https://img.shields.io/badge/Contributing-Guide-5865F2?style=for-the-badge" alt="Contributing guide"></a>
+  <a href="#citation"><img src="https://img.shields.io/badge/Citation-BibTeX-0E9B9B?style=for-the-badge" alt="Citation"></a>
 </p>
 
 <p align="center">
@@ -96,7 +99,7 @@ For task descriptions and results, visit the
 [project website](https://search-engine-bench.github.io/), maintained in a
 [separate repository](https://github.com/search-engine-bench/search-engine-bench.github.io).
 
-## 🤝 Contributing
+## 🤝 Contributing <a id="contributing"></a>
 
 Contributions are welcome. For new or substantially revised tasks, start with
 the workflow and skills in [`.agents/`](.agents/AGENTS.md), including
@@ -123,10 +126,19 @@ terms before merging; official re-upload is optional. When official publication
 is needed, publish under `tasks/<task-name>/` and pin the merged HF SHA first.
 Use `--task <task-name>` for downloads and local trials.
 
-## Acknowledgments
+## 🙏 Acknowledgments
 
 We thank [Moonshot AI](https://moonshot.ai/), [SiliconFlow](https://siliconflow.com/), and [StepFun](https://www.stepfun.com/) for generously providing API credits to support our evaluations. We also thank Xueguang Ma and Yubo Wang for their valuable contributions to Search-Engine Bench.
 
-## Citation
+## 📝 Citation <a id="citation"></a>
 
-TBA
+If you find this repository useful, please consider giving a star ⭐ and citation:
+
+```bibtex
+@article{chen2026searchenginebench,
+  title={Can Coding Agents Build Search Engines?},
+  author={Chen, Jianlyu and Yan, Bingyu and Jin, Haoran and Muennighoff, Niklas and Zhang, Jianjin and Wang, Nan and Wang, Jiahao and Xiong, Lei and Bao, Siqi and Li, Chaozhuo and Ye, Qiwei and Lian, Defu and Liu, Zheng},
+  journal={arXiv preprint arXiv:2612.16984},
+  year={2026}
+}
+```
